@@ -14,6 +14,7 @@
     { "pattern": "soloflowos.com", "custom_domain": true },
     { "pattern": "www.soloflowos.com", "custom_domain": true }
   ],
+  "send_email": [{ "name": "LEAD_MAILER" }],
   "kv_namespaces": [
     { "binding": "INQUIRY_KV", "id": "633cd8ccd2f9434fa5f11575e5fe425a" }
   ],

@@ -1,8 +1,12 @@
 // worker/index.ts
+import { withBeacon } from './beacon'
 import { inquiry } from './inquiry'
 import { finalize, json, textAssets } from './headers'
 
 export type Env = Partial<Omit<Cloudflare.Env, 'ASSETS' | 'INQUIRY_KV'>> & {
+  NOTIFY_FROM?: string
+  NOTIFY_TO?: string
+  CF_WEB_ANALYTICS_TOKEN?: string
   ASSETS: Pick<Cloudflare.Env['ASSETS'], 'fetch'>
   INQUIRY_KV?: Pick<Cloudflare.Env['INQUIRY_KV'], 'put'>
 }
@@ -40,11 +44,11 @@ async function notFound(request: Request, url: URL, env: Env) {
   const body = request.method === 'HEAD' ? null : asset.body
   const response = new Response(body, { status: 404, headers: asset.headers })
   response.headers.set('X-Robots-Tag', 'noindex')
-  return finalize(response, page)
+  return withBeacon(finalize(response, page), env.CF_WEB_ANALYTICS_TOKEN)
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: Pick<ExecutionContext, 'waitUntil'>): Promise<Response> {
     const url = new URL(request.url)
     if (url.hostname === 'www.' + domain) {
       url.protocol = 'https:'
@@ -76,7 +80,7 @@ export default {
         : json({ ok: false, error: 'method_not_allowed' }, 405, false, { Allow: 'GET, HEAD' })
     if (path === '/api/v1/inquiry')
       return request.method === 'POST'
-        ? inquiry(request, env)
+        ? inquiry(request, env, ctx)
         : json({ ok: false, error: 'method_not_allowed' }, 405, request.method === 'HEAD', { Allow: 'POST' })
     if (path.startsWith('/api/'))
       return json({ ok: false, error: 'not_found' }, 404, request.method === 'HEAD')
@@ -98,6 +102,6 @@ export default {
     if (asset.status === 404 || (!page && asset.headers.get('Content-Type')?.startsWith('text/html')))
       return notFound(request, url, env)
     const response = new Response(request.method === 'HEAD' ? null : asset.body, asset)
-    return finalize(response, page ?? path)
+    return withBeacon(finalize(response, page ?? path), env.CF_WEB_ANALYTICS_TOKEN)
   },
 }

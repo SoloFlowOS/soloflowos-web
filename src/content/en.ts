@@ -360,15 +360,15 @@ export const en: SiteContent = {
     sections: [
       [
         'What we collect',
-        'Only what you submit through the contact form: name, work email, company, team size, topic and message. We also record the submission time and the country reported by Cloudflare for the request. We do not store IP addresses or browser fingerprints.',
+        'For inquiries, we collect what you submit through the contact form: name, work email, company, team size, topic and message. We also record the submission time and the country reported by Cloudflare for the request. We do not store IP addresses or browser fingerprints.',
       ],
-      ['Where it is stored', 'In a Cloudflare Workers KV namespace controlled by SoloFlowOS.'],
-      ['How long we keep it', 'Up to 12 months, after which it is deleted automatically.'],
+      ['Where it is stored', 'We store inquiries in Cloudflare Workers KV. When email alerts are enabled, a copy goes to the SoloFlowOS team inbox.'],
+      ['How long we keep it', 'KV records expire automatically after 12 months. Email copies follow separate mailbox retention settings.'],
       [
         'How we use it',
         'Only to reply to your inquiry and, if you asked for early access, to tell you when it opens. We do not sell or share it, and we do not add you to a newsletter.',
       ],
-      ['Cookies and analytics', 'This website sets no cookies and runs no analytics or advertising scripts.'],
+      ['Cookies and analytics', 'We may use Cloudflare Web Analytics to measure traffic and page performance without cookies. We run no advertising scripts.'],
       [
         'Deletion requests',
         `Email ${CONTACT_EMAIL} from the address you used, and we will delete your inquiry.`,

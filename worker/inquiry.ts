@@ -1,3 +1,4 @@
+import { notify } from './notify'
 import type { Env } from './index'
 import { json } from './headers'
 import { validate } from '../src/validation'
@@ -33,7 +34,7 @@ async function readBody(request: Request) {
   }
 }
 
-export async function inquiry(request: Request, env: Env) {
+export async function inquiry(request: Request, env: Env, ctx?: Pick<ExecutionContext, 'waitUntil'>) {
   if (env.INQUIRY_ENABLED === 'false') return failure(403, 'inquiry_disabled')
   const h = request.headers,
     origin = h.get('Origin')
@@ -66,14 +67,29 @@ export async function inquiry(request: Request, env: Env) {
   const receivedAt = new Date().toISOString()
   const stamp = receivedAt.slice(0, 19).replace(/[-:]/g, '') + 'Z'
   const country = request.cf?.country ?? null
+  const key = `inquiry:${stamp}:${crypto.randomUUID()}`
   try {
     await env.INQUIRY_KV.put(
-      `inquiry:${stamp}:${crypto.randomUUID()}`,
+      key,
       JSON.stringify({ ...value, receivedAt, country, source: 'soloflowos.com' }),
       { expirationTtl: 31536000 },
     )
   } catch {
     return failure(503, 'storage_unavailable')
+  }
+  if (ctx && env.LEAD_MAILER && env.NOTIFY_TO) {
+    const body = [
+      `Record Key: ${key}`,
+      `Name: ${value.name}`,
+      `Email: ${value.email}`,
+      `Company: ${value.company}`,
+      `Team Size: ${value.teamSize}`,
+      `Topic/Use Case: ${value.topic}`,
+      `Locale: ${value.locale}`,
+      `Timestamp: ${receivedAt}`,
+      `Message: ${value.message}`,
+    ].join('\n')
+    ctx.waitUntil(notify(env, `[SoloFlowOS] New FDE Inquiry (${value.locale})`, body))
   }
   console.info('inquiry', { topic: value.topic, locale: value.locale, storage: 'kv' })
   return recorded()
