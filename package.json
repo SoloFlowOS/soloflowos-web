@@ -1,0 +1,28 @@
+{
+  "name": "soloflowos-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "dev": "npm run build && wrangler dev --local --infer-origin-from-routes=false",
+    "og": "tsx scripts/og.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.client.json",
+    "check": "npm run typecheck && npm run build && npm test",
+    "deploy": "npm run check && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261229.1",
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
+    "linkedom": "0.18.15",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "tsx": "4.23.18",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  }
+}

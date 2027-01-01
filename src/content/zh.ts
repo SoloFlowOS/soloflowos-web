@@ -1,0 +1,378 @@
+import type { SiteContent } from './types'
+import { CONTACT_EMAIL, PUREPIXEL_URLS, BUILD_DATE } from '../site.config'
+export const zh: SiteContent = {
+  locale: 'zh',
+  htmlLang: 'zh-CN',
+  path: '/zh/',
+  meta: {
+    title: 'SoloFlowOS — 面向中小企业的产品化 FDE AI 工具包',
+    description:
+      'SoloFlowOS 把现场落地工程（FDE）做成中小企业开箱即用的 AI 工具：数据在本机处理，结果附带可核验的工程护栏，能力边界如实写明。首个上线产品：PurePixel。',
+    ogTitle: 'SoloFlowOS — 把现场落地工程做成开箱即用的 AI 工具',
+    ogImage: '/og-zh.png',
+    ogImageAlt:
+      'SoloFlowOS — 面向中小企业的产品化 FDE AI 工具包。PurePixel：本机处理，PNG 白名单 IHDR/IDAT/IEND，PSNR ≥ 42.5 dB。',
+  },
+  statusLabel: {
+    live: '已上线',
+    dev: '研发中',
+    soon: '即将推出',
+  },
+  nav: {
+    skip: '跳到正文',
+    brandSub: 'FDE AI 工具包',
+    tools: '工具',
+    principles: 'FDE 原则',
+    useCases: '应用场景',
+    contact: '企业咨询',
+    menu: '菜单',
+  },
+  hero: {
+    pill: '产品化 FDE · 本机优先 · 结果可核验',
+    h1: '把现场落地工程，做成中小企业开箱即用的 AI 工具。',
+    h1Dim: '数据留在本机，结果逐项可核验，做不到的直接写明。',
+    lead: 'SoloFlowOS 把 FDE（Forward Deployed Engineering，现场落地工程）里反复出现的工作——交付前的数据脱敏、输出质量核验、自动化流程护栏——沉淀为小团队今天就能运行的工具。文件在它原本所在的设备上处理，每一项结果都附带可量化的通过 / 未通过判定。',
+    primary: {
+      label: '免费试用 PurePixel',
+      href: PUREPIXEL_URLS.zh,
+    },
+    secondary: {
+      label: '预约 FDE 咨询',
+      href: '#contact',
+    },
+    note: '无需注册账号，图片不会离开你的浏览器。',
+    receipt: {
+      title: '交付核验',
+      file: 'hero-banner_final.png',
+      example: '示例',
+      rows: [
+        {
+          k: '元数据块',
+          v: 'tEXt iTXt eXIf iCCP caBX',
+          result: '已移除 5 个',
+          tone: 'rm',
+        },
+        {
+          k: 'PNG 白名单',
+          v: 'IHDR · IDAT · IEND',
+          result: '通过',
+          tone: 'ok',
+        },
+        {
+          k: 'RGB PSNR',
+          v: '47.9 dB（下限 42.5）',
+          result: '通过',
+          tone: 'ok',
+        },
+        {
+          k: '亮度 SSIM',
+          v: '0.998（下限 0.995）',
+          result: '通过',
+          tone: 'ok',
+        },
+        {
+          k: '单通道最大变化',
+          v: '3/255（上限 5）',
+          result: '通过',
+          tone: 'ok',
+        },
+        {
+          k: '上传字节数',
+          v: '0',
+          result: '通过',
+          tone: 'ok',
+        },
+      ],
+      boundary: 'SynthID：未验证——尚未接入检测器。',
+      caption: '示意版式，参考 PurePixel 体检单；实际数值因图而异。',
+    },
+    beacons: [
+      {
+        source: 'PurePixel · 已上线',
+        value: '0 字节',
+        label: '图片数据上传量',
+        note: '解码、核验与重编码全部在浏览器 Web Worker 内完成。',
+      },
+      {
+        source: 'PurePixel · 已上线',
+        value: '≥ 42.5 dB',
+        label: 'PSNR 画质护栏 · SSIM ≥ 0.995',
+        note: '通用净化的每次输出都会核验；不达标即自动降低强度或保留原像素。',
+      },
+      {
+        source: 'PurePixel · 已上线',
+        value: '3 类块',
+        label: 'PNG 白名单：IHDR · IDAT · IEND',
+        note: '下载前执行 CRC32 与逐像素回读校验。',
+      },
+    ],
+  },
+  tools: {
+    eyebrow: '工具',
+    h2: '已上线的工具公开护栏指标，未上线的如实标注。',
+    lead: '每个工具只解决一项交付任务，在数据所在的设备上运行，并列出自己通过的每一项核验。尚未发布的产品一律标注为「研发中」或「即将推出」。',
+    flagship: {
+      title: 'AI 图片交付前的合规脱敏。',
+      body: '清除 PNG / JPEG / WebP 中的提示词、ComfyUI 工作流、EXIF / GPS、XMP、ICC 与 C2PA 数据，重建纯净 PNG，并在可量化的画质护栏内尝试减弱 LSB、DWT-DCT 等经典隐形水印。提供通用净化、纯像素复制、仅复制 RGB 三种模式。',
+      badges: ['Web Worker', 'IHDR/IDAT/IEND', 'PSNR ≥ 42.5 dB', 'SSIM ≥ 0.995', 'Δ ≤ 5/255'],
+      open: '打开 PurePixel',
+      limits: '查看能力边界',
+      panel: '公开的工程护栏',
+      guards: [
+        ['处理位置', '浏览器 Web Worker · 0 字节上传'],
+        ['PNG 输出块', '仅 IHDR · IDAT · IEND'],
+        ['完整性校验', 'CRC32 + 逐像素回读'],
+        ['画质门槛（通用净化）', 'PSNR ≥ 42.5 dB · SSIM ≥ 0.995'],
+        ['免费版', '单批 5 张 · 本机 ZIP 打包'],
+      ],
+      boundary: '未验证：Google SynthID（尚未接入检测器）。不在范围内：画面上的可见 Logo 与文字。',
+      app: {
+        description:
+          'AI 图片交付前的合规脱敏工具：清除提示词、ComfyUI 工作流、EXIF / GPS、XMP、ICC 与 C2PA 数据，重建纯净 PNG，并在可量化的画质护栏内尝试减弱经典隐形水印。全程在浏览器本机处理。',
+        applicationSubCategory: '图片元数据脱敏',
+        featureList: [
+          '100% 浏览器 Web Worker 本机处理，图片永不上传',
+          'PNG 输出仅允许 IHDR、IDAT、IEND 块，执行 CRC32 与逐像素回读校验',
+          '通用净化画质护栏：RGB PSNR ≥ 42.5 dB、亮度 SSIM ≥ 0.995、单通道变化 ≤ 5/255',
+          '通用净化、纯像素复制、仅复制 RGB 三种模式',
+          '免费单批最多 5 张，支持本机 ZIP 打包',
+        ],
+      },
+    },
+    cards: [
+      {
+        name: 'DocSanitize',
+        title: '文档外发前，先清理干净。',
+        body: '面向发给客户的方案、合同与报告。',
+        status: 'dev',
+        sub: '规划范围',
+        list: [
+          '清除 PDF 与 Office 文件中的作者、编辑者与软件元数据',
+          '清理或固化修订痕迹、批注与隐藏内容',
+          '本机处理，并为每个文件生成已移除项报告',
+        ],
+        link: '申请抢先体验',
+        topic: 'docsanitize-early-access',
+      },
+      {
+        name: 'FlowGuard',
+        title: '多 Agent 自动化的护栏与审计。',
+        body: '面向在真实客户数据上运行 AI Agent 与脚本的小团队。',
+        status: 'dev',
+        sub: '规划范围',
+        list: [
+          'Agent 发送、写入或调用外部 API 前执行策略检查',
+          '每一次自动化操作写入只追加的运行日志',
+          '失败的运行可确定性重放，便于复盘',
+        ],
+        link: '申请抢先体验',
+        topic: 'flowguard-early-access',
+      },
+      {
+        name: 'FDE Sprint',
+        title: '针对一条工作流的固定范围 FDE 接入。',
+        body: '与你的团队一起梳理一条交付或自动化工作流，在你自己的设备上部署对应的 SoloFlowOS 工具，并交付一份书面护栏清单——之后不依赖我们也能持续运行。',
+        status: 'soon',
+        sub: '固定范围 · 固定报价 · 形式与价格待公布',
+        list: [],
+        link: '登记意向',
+        topic: 'fde-sprint',
+      },
+    ],
+  },
+  principles: {
+    eyebrow: 'FDE 原则',
+    h2: '每个工具上线前必须通过的四条工程原则。',
+    lead: '现场落地工程意味着在数据和交付期限所在的地方工作。以下四条原则，让这件事保持轻量、安全、可核验。',
+    items: [
+      {
+        no: '01',
+        name: 'Local-First Privacy',
+        title: '本机优先的隐私',
+        claim: '文件始终留在你自己的设备上。',
+        body: '处理发生在本来就存放数据的设备上——浏览器 Web Worker 或本地应用。没有上传环节，就没有上传泄露，也没有需要审计的服务器留存，断网后依然可用。',
+        proof: '在 PurePixel 中：图片数据上传量为 0 字节。',
+      },
+      {
+        no: '02',
+        name: 'Deterministic Verification',
+        title: '确定性核验',
+        claim: '每一项结论都附带可复核的检查。',
+        body: '输出由机器可重复执行的规则校验：块白名单、校验和、固定画质阈值。任一检查未通过，工具会自动回退或拒绝输出，并明确告诉你是哪一项没通过。',
+        proof: '在 PurePixel 中：每张 PNG 执行 CRC32 与逐像素回读；通用净化每次输出都经过 PSNR / SSIM 门槛。',
+      },
+      {
+        no: '03',
+        name: 'Honest Boundaries',
+        title: '诚实的能力边界',
+        claim: '做不到的，我们先写出来。',
+        body: '能力边界紧挨着功能说明，而不是藏在服务条款里。没有实测过的能力标注为「未验证」，没有发布的产品标注为「路线图」。',
+        proof: '在 PurePixel 中：SynthID 清除标注为「未验证」；可见 Logo 去除明确不在范围内。',
+      },
+      {
+        no: '04',
+        name: 'Zero Cloud Lock-in',
+        title: '零云端锁定',
+        claim: '没有需要迁出的东西。',
+        body: '不强制注册账号，不使用私有文件格式，没有按席位计费的云端运行时。输出都是你现有工具就能打开的标准文件——停用和开始一样简单。',
+        proof: '在 PurePixel 中：输出标准 PNG 与 ZIP，无需账号。',
+      },
+    ],
+  },
+  useCases: {
+    eyebrow: '应用场景',
+    h2: '小团队，同样承担企业级的交付风险。',
+    lead: '我们优先覆盖的三类工作流。每一类都写明今天由哪个工具承担——或如实说明仍在研发中。',
+    riskLabel: '风险',
+    withLabel: '用 SoloFlowOS',
+    items: [
+      {
+        segment: '设计与广告代理',
+        title: '交付给客户，但不交出你的生产流程。',
+        risk: 'AI 辅助产出的素材会在元数据里携带提示词、ComfyUI 节点图、模型名与本地文件路径。文件交给客户，等于把流程也一并交了出去。',
+        with: '上传交付前先经过 PurePixel，并把块清单体检单附在交付说明里，作为已移除内容的凭证。',
+        tools: [
+          {
+            name: 'PurePixel',
+            status: 'live',
+          },
+        ],
+      },
+      {
+        segment: '电商视觉团队',
+        title: '商品图里，只留下像素。',
+        risk: '棚拍图与 AI 修图后的商品图，可能把 GPS 坐标、设备序列号与生成器信息直接带进公开商品页。',
+        with: '在本机批量净化上架图片，再按各平台自己的 AI 内容标注规则执行标注。脱敏只负责清理文件，不能替代如实标注。',
+        tools: [
+          {
+            name: 'PurePixel',
+            status: 'live',
+          },
+        ],
+      },
+      {
+        segment: '运营与内部工具',
+        title: '可审计的自动化护栏。',
+        risk: '小团队把 Agent 和脚本接进邮箱、表格与客户档案，却常常既没有运行记录，也没有何时该停下的规则。',
+        with: '先用 FDE Sprint 梳理一条工作流及其停止规则；FlowGuard 发布后将补上操作前策略检查与运行日志。',
+        tools: [
+          {
+            name: 'FDE Sprint',
+            status: 'soon',
+          },
+          {
+            name: 'FlowGuard',
+            status: 'dev',
+          },
+        ],
+      },
+    ],
+  },
+  faq: {
+    eyebrow: '常见问题',
+    h2: '来自决策者与技术负责人的问题。',
+    items: [
+      {
+        q: '什么是"产品化 FDE"？',
+        a: 'FDE（Forward Deployed Engineer，现场落地工程师）会深入客户的实际环境，让软件真正适配业务流程。SoloFlowOS 把这类工作中反复出现的部分——文件脱敏、交付核验、自动化护栏——做成小团队无需聘请 FDE 也能直接运行的工具。',
+      },
+      {
+        q: '我们的文件会传到 SoloFlowOS 的服务器吗？',
+        a: '处理过程不会。PurePixel 的图片解码、核验与重编码全部在浏览器 Web Worker 中完成，图片数据从不上传，页面加载后断网也能继续使用。本网站唯一会收到的数据，是你在联系表单里主动填写的内容。',
+      },
+      {
+        q: '如何自行核验输出，而不是只能相信工具？',
+        a: 'PurePixel 会列出每一个被移除和保留的 PNG 块，输出只允许 IHDR、IDAT 与 IEND，执行 CRC32 与逐像素回读校验，并按固定阈值（PSNR ≥ 42.5 dB、SSIM ≥ 0.995）报告画质指标。任何第三方 PNG 块查看工具都可以复核结果。',
+      },
+      {
+        q: 'PurePixel 能清除 Google SynthID，或保证去除水印吗？',
+        a: '不能。目前未接入 SynthID 检测器，效果尚未验证，我们不宣称可以清除。通用净化只会尝试减弱 LSB、DWT-DCT 等经典隐形水印，二次压缩或缩放都可能改变结果。元数据剥离是确定性的，水印减弱不作保证。',
+      },
+      {
+        q: '对 AI 图片做脱敏，就等于满足 AI 内容标注合规了吗？',
+        a: '不等于。脱敏是隐私保护与交付规范化的一步，不是合规认证。你仍需遵守各平台和所在地区关于 AI 生成内容的标注规则，并且只处理你拥有权利的图片。',
+      },
+      {
+        q: 'DocSanitize、FlowGuard 和 FDE Sprint 什么时候推出？',
+        a: '目前还没有公开的发布日期，所以我们把它们标注为「研发中」或「即将推出」。你可以通过联系表单登记意向，抢先体验开放时我们会发邮件通知你，不会把你加入任何营销订阅。',
+      },
+    ],
+  },
+  contact: {
+    eyebrow: '企业咨询',
+    h2: '和我们聊聊一条具体的工作流。',
+    lead: '无论是登记 FDE Sprint 意向、团队使用 PurePixel，还是申请 DocSanitize / FlowGuard 抢先体验，都可以在这里留言。我们通过邮件回复，不发营销订阅，也不做销售轰炸。',
+    next: '接下来会发生什么',
+    steps: [
+      '我们阅读你描述的工作流。',
+      '我们回复追问或适配评估——如果我们并不合适，也会直说。',
+      '如果合适，在开始任何工作前先给出固定范围方案。',
+    ],
+    data: '留言存储在 Cloudflare KV 中最长 12 个月，仅用于回复你，绝不出售或共享。详见隐私说明。',
+    labels: {
+      name: '姓名（必填）',
+      email: '工作邮箱（必填）',
+      company: '公司',
+      teamSize: '团队规模',
+      topic: '咨询主题（必填）',
+      message: '哪条工作流、什么文件、风险在哪里？',
+      consent: '我同意 SoloFlowOS 保存本留言用于回复我。隐私说明',
+      website: '请勿填写',
+    },
+    select: '请选择',
+    topics: {
+      'fde-sprint': 'FDE Sprint 接入',
+      'purepixel-teams': '团队使用 PurePixel',
+      'docsanitize-early-access': 'DocSanitize 抢先体验',
+      'flowguard-early-access': 'FlowGuard 抢先体验',
+      other: '其他',
+    },
+    placeholder: '例如：我们每月向零售客户交付约 200 张 AI 辅助图片，需要一套可重复执行的交付前检查。',
+    submit: '提交咨询',
+    sending: '正在提交…',
+    feedback: {
+      required: '请填写此项。',
+      email: '请输入有效的邮箱地址。',
+      short: '请简单描述一下工作流（至少 10 个字符）。',
+      consent: '请勾选同意，以便我们保存你的留言。',
+      success: '已收到。我们会回复到 {email}。',
+      invalid: '有几项需要修改。',
+      limited: '提交过于频繁，请一分钟后再试。',
+      failed: `暂时无法提交。请直接发邮件至 ${CONTACT_EMAIL}。`,
+      noscript: `表单需要启用 JavaScript，你也可以直接发邮件至 ${CONTACT_EMAIL}。`,
+    },
+  },
+  footer: {
+    lines: ['面向中小企业的产品化 FDE AI 工具包。', '本机处理，护栏可核验。'],
+    company: '关于',
+    machines: '机器可读',
+  },
+  privacy: {
+    title: '隐私说明 — SoloFlowOS',
+    description: 'SoloFlowOS 官网通过联系表单收集哪些信息、存放在哪里、保留多久。',
+    h1: '隐私说明',
+    intro:
+      '本页说明 SoloFlowOS 官网（soloflowos.com）的数据处理方式。各工具（如 PurePixel）另行公开各自的处理细节。',
+    sections: [
+      [
+        '我们收集什么',
+        '仅收集你通过联系表单主动提交的内容：姓名、工作邮箱、公司、团队规模、咨询主题与留言；同时记录提交时间以及 Cloudflare 识别的请求所在国家 / 地区。我们不存储 IP 地址，也不做浏览器指纹。',
+      ],
+      ['存放在哪里', '存放于 SoloFlowOS 管理的 Cloudflare Workers KV 存储空间。'],
+      ['保留多久', '最长 12 个月，到期自动删除。'],
+      [
+        '如何使用',
+        '仅用于回复你的咨询；若你申请了抢先体验，会在开放时通知你。我们不出售、不共享，也不会把你加入营销订阅。',
+      ],
+      ['Cookie 与统计', '本网站不设置任何 Cookie，也不运行任何统计或广告脚本。'],
+      ['删除请求', `用提交时的邮箱发信至 ${CONTACT_EMAIL}，我们会删除你的咨询记录。`],
+    ],
+    updated: `最后更新：${BUILD_DATE}`,
+  },
+  notFound: {
+    title: '页面不存在 — SoloFlowOS',
+    h1: '这个页面不存在。',
+    body: '链接可能已过期，或地址有误。',
+    back: '返回 SoloFlowOS',
+  },
+}
