@@ -8,6 +8,8 @@ export const securityHeaders = {
   'X-Frame-Options': 'DENY',
   'Cross-Origin-Opener-Policy': 'same-origin',
 }
+export const textAssets = new Set(['/robots.txt', '/llms.txt', '/llms-full.txt', '/9f4c2a8e7b1d6035a2e4c9f8b71d3e60.txt'])
+
 export function finalize(response: Response, path: string) {
   const h = response.headers
   for (const [key, value] of Object.entries(securityHeaders)) h.set(key, value)
@@ -18,7 +20,7 @@ export function finalize(response: Response, path: string) {
       cache = 'public, max-age=0, must-revalidate'
       h.set('Content-Type', 'text/html; charset=utf-8')
     } else if (path.startsWith('/assets/')) cache = 'public, max-age=31536000, immutable'
-    else if (['/robots.txt', '/llms.txt', '/llms-full.txt', '/sitemap.xml'].includes(path)) {
+    else if (textAssets.has(path) || path === '/sitemap.xml') {
       cache = 'public, max-age=3600'
       h.set('Content-Type', (path.endsWith('.xml') ? 'application/xml' : 'text/plain') + '; charset=utf-8')
     }

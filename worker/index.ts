@@ -1,6 +1,6 @@
 // worker/index.ts
 import { inquiry } from './inquiry'
-import { finalize, json } from './headers'
+import { finalize, json, textAssets } from './headers'
 
 export type Env = Partial<Omit<Cloudflare.Env, 'ASSETS' | 'INQUIRY_KV'>> & {
   ASSETS: Pick<Cloudflare.Env['ASSETS'], 'fetch'>
@@ -90,6 +90,7 @@ export default {
     const target = redirects.get(path)
     if (target) return redirect(url, target)
 
+    if (path.endsWith('.txt') && !textAssets.has(path)) return notFound(request, url, env)
     const page = pages.get(path)
     if (!page && /(?:\.html|%2ehtml)$/i.test(path)) return notFound(request, url, env)
 

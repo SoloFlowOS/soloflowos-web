@@ -59,6 +59,10 @@ export function verify() {
       const u = new URL(href, ORIGIN)
       if (u.origin !== ORIGIN) {
         assert.equal(el.localName, 'a')
+        if (u.href === 'https://github.com/SoloFlowOS') {
+          assert.equal(el.getAttribute('rel'), 'noopener noreferrer')
+          continue
+        }
         assert.match(u.href, /^https:\/\/purepixel\.soloflowos\.com\/(en\/)?(#limits)?$/)
       } else {
         assert(routes.has(u.pathname) || files.includes(u.pathname.slice(1)), href)

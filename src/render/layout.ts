@@ -86,7 +86,7 @@ ${c.tools.cards
       : `<span>${label}</span>`
   })
   .join('')}</div>
-<div><h2 class="eyebrow">${f.company}</h2><a href="${path}#principles">${n.principles}</a><a href="${path}#use-cases">${n.useCases}</a><a href="${path}#contact">${n.contact}</a><a href="${c.path}privacy/">${c.privacy.h1}</a></div>
+<div><h2 class="eyebrow">${f.company}</h2><a href="${path}#principles">${n.principles}</a><a href="${path}#use-cases">${n.useCases}</a><a href="${path}#contact">${n.contact}</a><a href="${c.path}privacy/">${c.privacy.h1}</a><a href="https://github.com/SoloFlowOS" rel="noopener noreferrer">GitHub</a></div>
 <div><h2 class="eyebrow">${f.machines}</h2>${['llms.txt', 'llms-full.txt', 'sitemap.xml'].map((file) => `<a href="/${file}">${file}</a>`).join('')}</div></div>
 <div class="foot-end"><span>${COPYRIGHT}</span>${languages}</div></div></footer>
 </body></html>`

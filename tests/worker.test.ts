@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import worker, { type Env } from '../worker/index'
+const indexNow = '9f4c2a8e7b1d6035a2e4c9f8b71d3e60'
 const security = {
   'Content-Security-Policy':
     "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests",
@@ -30,6 +32,7 @@ function setup() {
   const assets = vi.fn(async (input: RequestInfo | URL) => {
     const r = input instanceof Request ? input : new Request(input)
     const path = new URL(r.url).pathname
+    if (path === '/' + indexNow + '.txt') return new Response(readFileSync('dist' + path, 'utf8'))
     if (r.headers.has('if-none-match')) return new Response(null, { status: 304 })
     if (
       !/^\/(?:(?:zh\/)?(?:privacy\/)?index\.html|(?:zh\/)?404\.html|assets\/site\.abc12345\.css|robots\.txt|llms(-full)?\.txt|sitemap\.xml|favicon\.svg|og-en\.png)$/.test(
@@ -174,6 +177,7 @@ describe('response policies', () => {
     }
   })
   it.each([
+    '/' + indexNow + '.txt',
     '/robots.txt',
     '/llms.txt',
     '/llms-full.txt',
@@ -184,6 +188,7 @@ describe('response policies', () => {
   ])('cache and MIME %s', async (path) => {
     const res = await setup().send(path)
     expect(res.status).toBe(200)
+    if (path === '/' + indexNow + '.txt') expect(await res.text()).toBe(indexNow)
     if (path.endsWith('.txt') || path.endsWith('.xml')) {
       expect(res.headers.get('content-type')).toBe(
         (path.endsWith('.xml') ? 'application/xml' : 'text/plain') + '; charset=utf-8',

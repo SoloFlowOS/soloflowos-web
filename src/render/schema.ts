@@ -6,6 +6,7 @@ const common = [
     '@id': 'https://soloflowos.com/#organization',
     name: 'SoloFlowOS',
     url: 'https://soloflowos.com/',
+    sameAs: ['https://github.com/SoloFlowOS'],
     logo: {
       '@type': 'ImageObject',
       '@id': 'https://soloflowos.com/#logo',
@@ -66,7 +67,8 @@ export function schema(c: SiteContent, privacy: boolean) {
   }
   if (privacy) return { '@context': 'https://schema.org', '@graph': [{ ...page, publisher: organization }] }
   const app = {
-    '@type': 'WebApplication',
+    '@type': ['WebApplication', 'SoftwareSourceCode'],
+    codeRepository: 'https://github.com/SoloFlowOS/purepixel-web',
     '@id': PUREPIXEL_URLS.zh + '#app',
     name: 'PurePixel by SoloFlowOS',
     alternateName: c.locale === 'zh' ? ['PurePixel', 'PurePixel 纯像素净化'] : 'PurePixel',

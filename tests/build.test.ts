@@ -82,9 +82,11 @@ for (const c of [en, zh])
         'ItemList',
         'FAQPage',
       ])
+      expect(nodes[0].sameAs).toEqual(['https://github.com/SoloFlowOS'])
       expect(nodes[3].itemListElement).toHaveLength(1)
       expect(nodes[3].itemListElement[0].item).toMatchObject({
-        '@type': 'WebApplication',
+        '@type': ['WebApplication', 'SoftwareSourceCode'],
+        codeRepository: 'https://github.com/SoloFlowOS/purepixel-web',
         '@id': 'https://purepixel.soloflowos.com/#app',
         name: 'PurePixel by SoloFlowOS',
         url: c.hero.primary.href,
@@ -115,7 +117,7 @@ it('lists four canonical URLs with reciprocal alternates and no error pages', ()
   expect(robots).toContain('Sitemap: ' + origin + '/sitemap.xml')
   expect(read('/llms-full.txt').startsWith(read('/llms.txt'))).toBe(true)
   for (const [, url] of read('/llms-full.txt').matchAll(/\]\(([^)]+)\)/g))
-    expect(url).toMatch(/^https:\/\/(purepixel\.)?soloflowos\.com\//)
+    expect(url).toMatch(/^https:\/\/(?:(?:purepixel\.)?soloflowos\.com\/|github\.com\/SoloFlowOS(?:\/(?:soloflowos|purepixel)-web)?$)/)
 })
 it('fingerprints CSS and JS by actual content and references them on every page', () => {
   const files = readdirSync('dist/assets')

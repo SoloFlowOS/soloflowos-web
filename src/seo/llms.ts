@@ -11,6 +11,12 @@ export const llms = `# SoloFlowOS
 - [Full text](https://soloflowos.com/llms-full.txt): Complete page copy, principles and FAQ in English and Chinese.
 - [Privacy](https://soloflowos.com/privacy/): What the contact form stores and for how long.
 
+## Source code
+
+- [SoloFlowOS on GitHub](https://github.com/SoloFlowOS)
+- [SoloFlowOS website](https://github.com/SoloFlowOS/soloflowos-web)
+- [PurePixel](https://github.com/SoloFlowOS/purepixel-web)
+
 ## Live tools
 
 - [PurePixel by SoloFlowOS](https://purepixel.soloflowos.com/en/) ([中文](https://purepixel.soloflowos.com/)): Sanitizes AI images before commercial delivery. Strips prompts, ComfyUI workflows, EXIF/GPS, XMP, ICC and C2PA data, rebuilds a clean PNG and attempts to weaken classic invisible watermarks (LSB, DWT-DCT). Runs 100% in a browser Web Worker; images are never uploaded. Product guide: https://purepixel.soloflowos.com/llms.txt
