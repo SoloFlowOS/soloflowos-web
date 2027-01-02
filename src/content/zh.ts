@@ -1,5 +1,5 @@
 import type { SiteContent } from './types'
-import { CONTACT_EMAIL, PUREPIXEL_URLS, BUILD_DATE } from '../site.config'
+import { CONTACT_EMAIL, PUREPIXEL_URLS, DOCSANITIZE_URLS, BUILD_DATE } from '../site.config'
 export const zh: SiteContent = {
   locale: 'zh',
   htmlLang: 'zh-CN',
@@ -143,16 +143,12 @@ export const zh: SiteContent = {
       {
         name: 'DocSanitize',
         title: '文档外发前，先清理干净。',
-        body: '面向发给客户的方案、合同与报告。',
-        status: 'dev',
-        sub: '规划范围',
-        list: [
-          '清除 PDF 与 Office 文件中的作者、编辑者与软件元数据',
-          '清理或固化修订痕迹、批注与隐藏内容',
-          '本机处理，并为每个文件生成已移除项报告',
-        ],
-        link: '申请抢先体验',
-        topic: 'docsanitize-early-access',
+        body: '清除文档属性与 PDF XMP。终稿接受修订并删除批注，审阅稿可保留修订和批注并匿名化审阅人。',
+        status: 'live',
+        sub: '回读未通过的文件不提供下载。可见内容需要另行检查。',
+        list: ['DOCX + PDF', '0 字节上传', '回读核验'],
+        link: '打开 DocSanitize',
+        href: DOCSANITIZE_URLS.zh,
       },
       {
         name: 'FlowGuard',
@@ -293,15 +289,15 @@ export const zh: SiteContent = {
         a: '不等于。脱敏是隐私保护与交付规范化的一步，不是合规认证。你仍需遵守各平台和所在地区关于 AI 生成内容的标注规则，并且只处理你拥有权利的图片。',
       },
       {
-        q: 'DocSanitize、FlowGuard 和 FDE Sprint 什么时候推出？',
-        a: '目前还没有公开的发布日期，所以我们把它们标注为「研发中」或「即将推出」。你可以通过联系表单登记意向，抢先体验开放时我们会发邮件通知你，不会把你加入任何营销订阅。',
+        q: '哪些工具现在可以使用？',
+        a: 'PurePixel 和 DocSanitize 已上线。前者用于图片交付，后者在本机清理 DOCX 与 PDF，并回读核验输出。FlowGuard 和 FDE Sprint 暂无公开发布日期。',
       },
     ],
   },
   contact: {
     eyebrow: '企业咨询',
     h2: '和我们聊聊一条具体的工作流。',
-    lead: '无论是登记 FDE Sprint 意向、团队使用 PurePixel，还是申请 DocSanitize / FlowGuard 抢先体验，都可以在这里留言。我们通过邮件回复，不发营销订阅，也不做销售轰炸。',
+    lead: '无论是登记 FDE Sprint 意向、团队使用 PurePixel 或 DocSanitize，还是申请 FlowGuard 抢先体验，都可以在这里留言。我们通过邮件回复，不发营销订阅，也不做销售轰炸。',
     next: '接下来会发生什么',
     steps: [
       '我们阅读你描述的工作流。',
@@ -323,7 +319,7 @@ export const zh: SiteContent = {
     topics: {
       'fde-sprint': 'FDE Sprint 接入',
       'purepixel-teams': '团队使用 PurePixel',
-      'docsanitize-early-access': 'DocSanitize 抢先体验',
+      'docsanitize-teams': '团队使用 DocSanitize',
       'flowguard-early-access': 'FlowGuard 抢先体验',
       other: '其他',
     },

@@ -1,5 +1,5 @@
 import type { SiteContent } from './types'
-import { CONTACT_EMAIL, PUREPIXEL_URLS, BUILD_DATE } from '../site.config'
+import { CONTACT_EMAIL, PUREPIXEL_URLS, DOCSANITIZE_URLS, BUILD_DATE } from '../site.config'
 export const en: SiteContent = {
   locale: 'en',
   htmlLang: 'en',
@@ -144,16 +144,12 @@ export const en: SiteContent = {
       {
         name: 'DocSanitize',
         title: 'Clean documents before they leave the company.',
-        body: 'For proposals, contracts and reports sent to clients.',
-        status: 'dev',
-        sub: 'Planned scope',
-        list: [
-          'Remove author, editor and software metadata from PDF and Office files',
-          'Strip or flatten tracked changes, comments and hidden content',
-          'Process locally and produce a per-file report of what was removed',
-        ],
-        link: 'Request early access',
-        topic: 'docsanitize-early-access',
+        body: 'Clear document properties and PDF XMP. Accept edits and remove comments for delivery, or keep reviews with anonymized names.',
+        status: 'live',
+        sub: 'Downloads require a verified copy. Check visible content separately.',
+        list: ['DOCX + PDF', '0 bytes uploaded', 'Read-back verified'],
+        link: 'Open DocSanitize',
+        href: DOCSANITIZE_URLS.en,
       },
       {
         name: 'FlowGuard',
@@ -295,15 +291,15 @@ export const en: SiteContent = {
         a: "No. Sanitization is a privacy and delivery-hygiene step, not a compliance certification. You still need to follow each platform's and jurisdiction's AI-content disclosure rules, and you should only process images you have the rights to.",
       },
       {
-        q: 'When will DocSanitize, FlowGuard and FDE Sprint be available?',
-        a: 'They have no public release date yet, which is why they are labeled In development or Coming soon. Register interest through the contact form and we will email you when early access opens. We will not add you to a newsletter.',
+        q: 'Which tools can I use today?',
+        a: 'PurePixel and DocSanitize are live. Use PurePixel for images and DocSanitize to clean DOCX and PDF files locally and verify the output by read-back. FlowGuard and FDE Sprint have no public release date yet.',
       },
     ],
   },
   contact: {
     eyebrow: 'Contact',
     h2: 'Tell us about one workflow.',
-    lead: 'For FDE Sprint interest, PurePixel for your team, or early access to DocSanitize and FlowGuard. We reply by email — no newsletter, no sales sequence.',
+    lead: 'For FDE Sprint interest, PurePixel or DocSanitize for your team, or early access to FlowGuard. We reply by email — no newsletter, no sales sequence.',
     next: 'What happens next',
     steps: [
       'We read your workflow description.',
@@ -325,7 +321,7 @@ export const en: SiteContent = {
     topics: {
       'fde-sprint': 'FDE Sprint',
       'purepixel-teams': 'PurePixel for teams',
-      'docsanitize-early-access': 'DocSanitize early access',
+      'docsanitize-teams': 'DocSanitize for teams',
       'flowguard-early-access': 'FlowGuard early access',
       other: 'Something else',
     },

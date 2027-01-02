@@ -81,6 +81,7 @@ ${metadata(c, page)}
 ${c.tools.cards
   .map((card) => {
     const label = card.name + ' — ' + c.statusLabel[card.status]
+    if (card.href) return `<a href="${card.href}" rel="noopener">${card.name} by SoloFlowOS ${icon('external', 12)}</a>`
     return card.topic === 'fde-sprint'
       ? `<a href="${path}#contact" data-topic="fde-sprint">${label}</a>`
       : `<span>${label}</span>`

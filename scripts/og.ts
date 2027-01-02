@@ -1,3 +1,4 @@
+import { join, delimiter } from 'node:path'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 import { Resvg } from '@resvg/resvg-js'
@@ -31,9 +32,9 @@ writeFileSync('public/favicon.ico', Buffer.concat([header, icon]))
 
 const executablePath = [
   process.env.CHROME_PATH,
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-  '/usr/bin/chromium',
+  process.env.ProgramFiles && join(process.env.ProgramFiles, 'Google/Chrome/Application/chrome.exe'),
+  process.env['ProgramFiles(x86)'] && join(process.env['ProgramFiles(x86)'], 'Microsoft/Edge/Application/msedge.exe'),
+  ...(process.env.PATH ?? '').split(delimiter).filter(Boolean).map((dir) => join(dir, 'chromium')),
 ].find((p) => p && existsSync(p))
 const browser = await chromium.launch({ executablePath })
 try {

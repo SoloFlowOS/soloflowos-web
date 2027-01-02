@@ -17,9 +17,13 @@ export const llms = `# SoloFlowOS
 - [SoloFlowOS website](https://github.com/SoloFlowOS/soloflowos-web)
 - [PurePixel](https://github.com/SoloFlowOS/purepixel-web)
 
+- [DocSanitize](https://github.com/SoloFlowOS/docsanitize-web)
+
 ## Live tools
 
 - [PurePixel by SoloFlowOS](https://purepixel.soloflowos.com/en/) ([中文](https://purepixel.soloflowos.com/)): Sanitizes AI images before commercial delivery. Strips prompts, ComfyUI workflows, EXIF/GPS, XMP, ICC and C2PA data, rebuilds a clean PNG and attempts to weaken classic invisible watermarks (LSB, DWT-DCT). Runs 100% in a browser Web Worker; images are never uploaded. Product guide: https://purepixel.soloflowos.com/llms.txt
+
+- [DocSanitize by SoloFlowOS](https://docsanitize.soloflowos.com/) ([中文](https://docsanitize.soloflowos.com/zh/)): DOCX + PDF · 0 bytes uploaded · Read-back verified. Clear document properties, XMP and comments or keep reviews with anonymized names. Visible content is not redacted. [Guide](https://docsanitize.soloflowos.com/llms.txt)
 
 ## Verifiable facts about PurePixel
 
@@ -31,7 +35,6 @@ export const llms = `# SoloFlowOS
 
 ## In development (not released, no release date)
 
-- DocSanitize: removes sensitive metadata, tracked changes and hidden content from PDF and Office files before delivery.
 - FlowGuard: guardrails and audit logs for multi-agent and automation workflows in SMEs.
 - FDE Sprint: fixed-scope FDE engagement for one workflow; collecting interest via the contact form.
 
@@ -88,7 +91,7 @@ function copy(c: SiteContent) {
       x.body,
       x.sub,
       ...x.list.map((s) => '- ' + s),
-      contact(x.link),
+      x.href ? link(x.link, x.href) : contact(x.link),
     ]),
     '## ' + p.h2,
     p.lead,

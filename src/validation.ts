@@ -2,7 +2,7 @@ export const sizes = ['1-10', '11-50', '51-200', '201+']
 const topics = [
   'fde-sprint',
   'purepixel-teams',
-  'docsanitize-early-access',
+  'docsanitize-teams',
   'flowguard-early-access',
   'other',
 ]

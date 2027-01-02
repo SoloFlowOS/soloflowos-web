@@ -165,7 +165,7 @@ it('keeps recipient settings out of public config and checks the integration bra
   for (const file of ['worker/notify.ts', 'worker/beacon.ts', 'worker/inquiry.ts']) {
     const source = readFileSync(file, 'utf8')
     expect(source).not.toMatch(
-      /\bsoloFlow(?!OS)\b(?!-purepixel)|\u7384\u5b66|\u6613\u5b66|\u98ce\u6c34|\u7075\u8fd0\u732b/i,
+      /\bsolo(?:Flow)(?!OS)\b(?!-purepixel)|\u7384\u5b66|\u6613\u5b66|\u98ce\u6c34|\u7075\u8fd0\u732b/i,
     )
     expect(source.match(/[\w.+-]+@[\w.-]+\.[a-z]+/gi) ?? []).toEqual(
       file.endsWith('notify.ts') ? ['alerts@soloflowos.com'] : [],

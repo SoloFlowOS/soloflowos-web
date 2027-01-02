@@ -45,8 +45,8 @@ export function home(c: SiteContent) {
      (card, i) => `<article class="card roadmap">
  <div class="product">${icon(i === 0 ? 'file' : i === 1 ? 'branch' : 'shield', 20)}${card.name}${status(card.status)}</div>
  <h3>${e(card.title)}</h3><p>${e(card.body)}</p><p class="caption">${card.sub}</p>
- ${card.list.length ? `<ul>${card.list.map((x) => `<li>${e(x)}</li>`).join('')}</ul>` : ''}
- <a class="link" href="#contact" data-topic="${card.topic}">${card.link}${icon('arrow')}</a></article>`,
+ ${card.href ? `<div class="badges">${card.list.map(x => `<code class="badge">${e(x)}</code>`).join('')}</div>` : card.list.length ? `<ul>${card.list.map((x) => `<li>${e(x)}</li>`).join('')}</ul>` : ''}
+ <a class="link" href="${card.href ?? '#contact'}" ${card.href ? 'rel="noopener"' : `data-topic="${card.topic}"`}>${card.link}${icon('arrow')}</a></article>`,
    )
    .join('')}</div></section>
  <section id="principles" aria-labelledby="principles-h"><div class="shell">${heading('principles', principles)}

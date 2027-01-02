@@ -6,11 +6,11 @@ import { ORIGIN } from '../src/site.config'
 import { alternates } from '../src/seo/sitemap'
 
 const blocked =
-  /玄学|易学|八字|紫微|占星|星盘|风水|命理|算命|塔罗|斯元|灵运猫|周易|六爻|奇门|astrology|horoscope|zodiac|feng shui|fengshui|bazi|tarot|fortune-telling|numerology/i
+  /\u7384\u5b66|\u6613\u5b66|\u516b\u5b57|\u7d2b\u5fae|\u5360\u661f|\u661f\u76d8|\u98ce\u6c34|\u547d\u7406|\u7b97\u547d|\u5854\u7f57|\u65af\u5143|\u7075\u8fd0\u732b|\u5468\u6613|\u516d\u723b|\u5947\u95e8|astrology|horoscope|zodiac|feng shui|fengshui|bazi|tarot|fortune-telling|numerology/i
 const slogans =
   /Revolutionize|Supercharge|Unleash|game-changer|next-gen|cutting-edge|seamless|10x|赋能|颠覆|一站式|黑科技/i
 export function firewall(data: string, file = 'input') {
-  for (const pattern of [blocked, /soloflow(?!os)/i]) {
+  for (const pattern of [blocked, /solo(?:flow)(?!os)/i]) {
     const hit = data.match(pattern)
     if (hit) throw Error(`Brand firewall: ${file}: ${hit[0]}`)
   }
@@ -63,6 +63,7 @@ export function verify() {
           assert.equal(el.getAttribute('rel'), 'noopener noreferrer')
           continue
         }
+        if (u.href === (zh ? 'https://docsanitize.soloflowos.com/zh/' : 'https://docsanitize.soloflowos.com/')) continue
         assert.match(u.href, /^https:\/\/purepixel\.soloflowos\.com\/(en\/)?(#limits)?$/)
       } else {
         assert(routes.has(u.pathname) || files.includes(u.pathname.slice(1)), href)

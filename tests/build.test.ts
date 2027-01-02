@@ -16,7 +16,7 @@ function graph(path: string) {
 const origin = 'https://soloflowos.com'
 it('enforces the build checks across every output', () => verify())
 it('rejects every forbidden phrase including spaced and mixed-case variants', () => {
-  for (const word of '玄学 易学 八字 紫微 占星 星盘 风水 命理 算命 塔罗 斯元 灵运猫 周易 六爻 奇门 astrology horoscope zodiac fengshui bazi tarot fortune-telling numerology SoloFlow SOLOFLOW-test'
+  for (const word of '\u7384\u5b66 \u6613\u5b66 \u516b\u5b57 \u7d2b\u5fae \u5360\u661f \u661f\u76d8 \u98ce\u6c34 \u547d\u7406 \u7b97\u547d \u5854\u7f57 \u65af\u5143 \u7075\u8fd0\u732b \u5468\u6613 \u516d\u723b \u5947\u95e8 astrology horoscope zodiac fengshui bazi tarot fortune-telling numerology Solo\u0046low SOLO\u0046LOW-test'
     .split(' ')
     .concat('Feng Shui')) {
     expect(() => firewall('x' + word + 'y')).toThrow('Brand firewall')
@@ -66,14 +66,14 @@ for (const c of [en, zh])
       )
       expect(d.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(origin + c.path + tail)
       expect(JSON.stringify(graph(path))).not.toMatch(
-        /"(aggregateRating|review)"|"name":"(DocSanitize|FlowGuard|FDE Sprint)"/,
+        /"(aggregateRating|review)"|"name":"(FlowGuard|FDE Sprint)"/,
       )
       if (tail)
         expect(graph(path)).toEqual([
           expect.objectContaining({ '@type': 'WebPage', url: origin + c.path + tail }),
         ])
     })
-    it('publishes only the live tool and all six FAQ pairs', () => {
+    it('publishes both live tools and all six FAQ pairs', () => {
       const nodes = graph(c.path + 'index.html')
       expect(nodes.map((n: { '@type': string }) => n['@type'])).toEqual([
         'Organization',
@@ -83,7 +83,7 @@ for (const c of [en, zh])
         'FAQPage',
       ])
       expect(nodes[0].sameAs).toEqual(['https://github.com/SoloFlowOS'])
-      expect(nodes[3].itemListElement).toHaveLength(1)
+      expect(nodes[3].itemListElement).toHaveLength(2)
       expect(nodes[3].itemListElement[0].item).toMatchObject({
         '@type': ['WebApplication', 'SoftwareSourceCode'],
         codeRepository: 'https://github.com/SoloFlowOS/purepixel-web',
@@ -93,7 +93,18 @@ for (const c of [en, zh])
         publisher: { '@id': origin + '/#organization' },
       })
       const d = doc(c.path + 'index.html')
-      expect(d.querySelectorAll('.roadmap .live,.roadmap .btn-primary')).toHaveLength(0)
+      const href = 'https://docsanitize.soloflowos.com' + c.path
+      expect(nodes[3].itemListElement[1].item).toMatchObject({
+        name: 'DocSanitize by SoloFlowOS',
+        '@id': 'https://docsanitize.soloflowos.com/#app',
+        codeRepository: 'https://github.com/SoloFlowOS/docsanitize-web',
+        url: href,
+      })
+      expect(d.querySelectorAll('.roadmap .live')).toHaveLength(1)
+      expect(d.querySelectorAll(`a[href="${href}"]`)).toHaveLength(2)
+      expect(d.querySelectorAll('.roadmap .badges .badge')).toHaveLength(3)
+      expect(read('/llms.txt')).toContain(href)
+      expect(d.querySelector('option[value="docsanitize-teams"]')).not.toBeNull()
       expect(d.querySelectorAll('.faq-item')).toHaveLength(6)
       for (const { q, a } of c.faq.items) expect(read('/llms-full.txt')).toContain('Q: ' + q + '\nA: ' + a)
     })
@@ -117,7 +128,7 @@ it('lists four canonical URLs with reciprocal alternates and no error pages', ()
   expect(robots).toContain('Sitemap: ' + origin + '/sitemap.xml')
   expect(read('/llms-full.txt').startsWith(read('/llms.txt'))).toBe(true)
   for (const [, url] of read('/llms-full.txt').matchAll(/\]\(([^)]+)\)/g))
-    expect(url).toMatch(/^https:\/\/(?:(?:purepixel\.)?soloflowos\.com\/|github\.com\/SoloFlowOS(?:\/(?:soloflowos|purepixel)-web)?$)/)
+    expect(url).toMatch(/^https:\/\/(?:(?:(?:purepixel|docsanitize)\.)?soloflowos\.com\/|github\.com\/SoloFlowOS(?:\/(?:soloflowos|purepixel|docsanitize)-web)?$)/)
 })
 it('fingerprints CSS and JS by actual content and references them on every page', () => {
   const files = readdirSync('dist/assets')

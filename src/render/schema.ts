@@ -1,5 +1,5 @@
 import type { SiteContent } from '../content/types'
-import { ORIGIN, PUREPIXEL_URLS, CONTACT_EMAIL } from '../site.config'
+import { ORIGIN, PUREPIXEL_URLS, DOCSANITIZE_URLS, CONTACT_EMAIL } from '../site.config'
 const common = [
   {
     '@type': 'Organization',
@@ -83,6 +83,18 @@ export function schema(c: SiteContent, privacy: boolean) {
     publisher: organization,
     inLanguage: ['en', 'zh-CN'],
   }
+  const documents = {
+    '@type': ['WebApplication', 'SoftwareSourceCode'],
+    '@id': DOCSANITIZE_URLS.en + '#app',
+    name: 'DocSanitize by SoloFlowOS',
+    codeRepository: 'https://github.com/SoloFlowOS/docsanitize-web',
+    url: DOCSANITIZE_URLS[c.locale],
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any (modern web browser)',
+    isAccessibleForFree: true,
+    publisher: organization,
+    inLanguage: ['en', 'zh-CN'],
+  }
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -104,8 +116,8 @@ export function schema(c: SiteContent, privacy: boolean) {
         ...ref('tools'),
         name: 'SoloFlowOS ' + c.tools.eyebrow.toLowerCase(),
         itemListOrder: 'https://schema.org/ItemListUnordered',
-        numberOfItems: 1,
-        itemListElement: [{ '@type': 'ListItem', position: 1, item: app }],
+        numberOfItems: 2,
+        itemListElement: [{ '@type': 'ListItem', position: 1, item: app }, { '@type': 'ListItem', position: 2, item: documents }],
       },
       {
         '@type': 'FAQPage',

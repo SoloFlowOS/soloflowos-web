@@ -1,7 +1,7 @@
 export type Locale = 'en' | 'zh'
 export type Status = 'live' | 'dev' | 'soon'
 export type Topic =
-  'fde-sprint' | 'purepixel-teams' | 'docsanitize-early-access' | 'flowguard-early-access' | 'other'
+  'fde-sprint' | 'purepixel-teams' | 'docsanitize-teams' | 'flowguard-early-access' | 'other'
 
 export interface SiteContent {
   locale: Locale
@@ -82,16 +82,17 @@ interface Flagship {
   boundary: string
   app: { description: string; applicationSubCategory: string; featureList: string[] }
 }
-interface ToolCard {
+type ToolCard = {
   name: string
   title: string
   body: string
-  status: 'dev' | 'soon'
   sub: string
   list: string[]
   link: string
-  topic: Topic
-}
+} & (
+  | { status: 'live'; href: string; topic?: never }
+  | { status: 'dev' | 'soon'; href?: never; topic: Topic }
+)
 export type Field = 'name' | 'email' | 'company' | 'teamSize' | 'topic' | 'message' | 'consent' | 'website'
 interface ContactContent {
   eyebrow: string
