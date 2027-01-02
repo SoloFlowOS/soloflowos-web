@@ -227,22 +227,9 @@
   background: var(--green-soft);
   color: var(--green-ink);
 }
-.dev,
 .boundary {
   background: var(--amber-soft);
   color: var(--amber-ink);
-}
-.soon {
-  background: var(--surface-3);
-  color: var(--ink-2);
-}
-.status.dev:before,
-.status.soon:before {
-  background: none;
-  border: 1.5px solid var(--amber);
-}
-.status.soon:before {
-  border-color: var(--ink-4);
 }
 .rm,
 .failure {
@@ -259,13 +246,11 @@
 .hero {
   padding-block: 48px;
 }
-.hero-grid,
-.card-flagship {
+.hero-grid {
   gap: 32px;
   align-items: center;
 }
-.receipt,
-.card-flagship {
+.receipt {
   border-radius: 24px;
   box-shadow: var(--sh-2);
 }
@@ -373,12 +358,24 @@ figcaption {
 .beacon .caption {
   margin-top: 6px;
 }
-.card-flagship {
-  background: linear-gradient(160deg, #fff, #f4f8fe);
+.sprint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(115deg, #fff, #eef5ff);
   border-color: rgba(0, 113, 227, 0.14);
-  margin-bottom: var(--gap);
+  margin-top: var(--gap);
+}
+.sprint > div {
+  flex: 1 1 420px;
+}
+.sprint p {
+  margin-top: 8px;
+  max-width: 68ch;
 }
 .product {
+  justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
   font-size: 20px;
@@ -387,11 +384,6 @@ figcaption {
 .product small {
   font-size: 13px;
   font-weight: 500;
-  color: var(--ink-2);
-}
-.alias {
-  font-size: 14px;
-  font-weight: 400;
   color: var(--ink-2);
 }
 .product + h3,
@@ -405,21 +397,25 @@ figcaption {
   flex-wrap: wrap;
   margin-top: 20px;
 }
-.guardrails h3 {
-  font-size: 16px;
-  margin-bottom: 12px;
-}
-.roadmap,
+.tool-card,
 .principle,
 .usecase {
   display: flex;
   flex-direction: column;
 }
-.roadmap .caption {
-  margin-top: 16px;
-  font-weight: 600;
+.tool-card .badges {
+  margin-top: auto;
+  padding-top: 20px;
 }
-.roadmap ul,
+.tool-card > .caption {
+  margin-top: 14px;
+}
+.tool-card .actions {
+  margin-top: 20px;
+}
+.tool-card .btn {
+  min-height: 44px;
+}
 .site-foot,
 .data-note {
   font-size: 14px;
@@ -428,14 +424,6 @@ figcaption {
 }
 li + li:not(.beacon) {
   margin-top: 6px;
-}
-.roadmap ul {
-  margin-top: 8px;
-}
-.roadmap .link {
-  margin-top: auto;
-  align-self: start;
-  padding-top: 24px;
 }
 #principles {
   background: white;
@@ -743,9 +731,6 @@ button:disabled .busy {
     font-size: 28px;
     line-height: 32px;
   }
-  .card-flagship {
-    padding: 28px;
-  }
   form.card {
     padding: 32px;
   }
@@ -760,10 +745,6 @@ button:disabled .busy {
   .beacon strong {
     font-size: 30px;
     line-height: 34px;
-  }
-  .card-flagship {
-    padding: 36px;
-    gap: 48px;
   }
 }
 @media (max-width: 1024px) {
@@ -790,15 +771,6 @@ button:disabled .busy {
     padding: 0 6px;
   }
 }
-@media (max-width: 1120px) {
-  .guardrails .guard-row {
-    grid-template-columns: 1fr;
-    gap: 3px;
-  }
-  .guardrails code {
-    justify-content: space-between;
-  }
-}
 @media (max-width: 1160px) and (min-width: 1025px), (max-width: 540px) {
   .receipt .guard-row {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -819,6 +791,9 @@ button:disabled .busy {
   .actions > a,
   .btn-lg {
     width: 100%;
+  }
+  .tool-card .actions {
+    gap: 4px;
   }
   .actions > .link {
     min-height: 44px;

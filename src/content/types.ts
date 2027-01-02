@@ -1,14 +1,13 @@
-export type Locale = 'en' | 'zh'
-export type Status = 'live' | 'dev' | 'soon'
-export type Topic =
-  'fde-sprint' | 'purepixel-teams' | 'docsanitize-teams' | 'flowguard-early-access' | 'other'
+import type { ProductName } from '../site.config'
+import type { Topic } from '../validation'
 
+export type Locale = 'en' | 'zh'
 export interface SiteContent {
   locale: Locale
   htmlLang: 'en' | 'zh-CN'
   path: '/' | '/zh/'
   meta: { title: string; description: string; ogTitle: string; ogImage: string; ogImageAlt: string }
-  statusLabel: Record<Status, string>
+  live: string
   nav: {
     skip: string
     tools: string
@@ -23,7 +22,7 @@ export interface SiteContent {
     h1: string
     h1Dim: string
     lead: string
-    primary: { label: string; href: string }
+    primary: { label: string; href: '#tools' }
     secondary: { label: string; href: '#contact' }
     note: string
     receipt: {
@@ -36,7 +35,14 @@ export interface SiteContent {
     }
     beacons: { source: string; value: string; label: string; note: string }[]
   }
-  tools: { eyebrow: string; h2: string; lead: string; flagship: Flagship; cards: ToolCard[] }
+  tools: {
+    eyebrow: string
+    h2: string
+    lead: string
+    languages: string
+    cards: Record<ProductName, ToolCard>
+    sprint: { title: string; body: string; link: string }
+  }
   principles: {
     eyebrow: string
     h2: string
@@ -54,7 +60,7 @@ export interface SiteContent {
       title: string
       risk: string
       with: string
-      tools: { name: string; status: Status }[]
+      tools: ProductName[]
     }[]
   }
   faq: { eyebrow: string; h2: string; items: { q: string; a: string }[] }
@@ -71,28 +77,14 @@ export interface SiteContent {
   notFound: { title: string; h1: string; body: string; back: string }
 }
 
-interface Flagship {
+interface ToolCard {
   title: string
   body: string
+  proof: string
   badges: string[]
   open: string
-  limits: string
-  panel: string
-  guards: [string, string][]
-  boundary: string
-  app: { description: string; applicationSubCategory: string; featureList: string[] }
+  inspect?: string
 }
-type ToolCard = {
-  name: string
-  title: string
-  body: string
-  sub: string
-  list: string[]
-  link: string
-} & (
-  | { status: 'live'; href: string; topic?: never }
-  | { status: 'dev' | 'soon'; href?: never; topic: Topic }
-)
 export type Field = 'name' | 'email' | 'company' | 'teamSize' | 'topic' | 'message' | 'consent' | 'website'
 interface ContactContent {
   eyebrow: string

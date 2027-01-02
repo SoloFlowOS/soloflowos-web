@@ -201,6 +201,18 @@ describe('response policies', () => {
   })
 })
 describe('inquiries', () => {
+  it.each(['purepixel-teams', 'docsanitize-teams', 'trueredact-teams', 'masksheet-teams'])(
+    'accepts and records %s in both languages without a message',
+    async (topic) => {
+      vi.spyOn(console, 'info').mockImplementation(() => {})
+      for (const locale of ['en', 'zh']) {
+        const { post, put } = setup()
+        const response = await post({ ...valid, topic, locale, message: '' })
+        expect(response.status).toBe(200)
+        expect(JSON.parse(String(put.mock.calls[0][1]))).toMatchObject({ topic, locale, message: '' })
+      }
+    },
+  )
   it('stores only permitted fields for one year, rate limits on a digest and redacts logs', async () => {
     const { post, put, limit } = setup()
     const logs = (['log', 'warn', 'error', 'info', 'debug'] as const).map((level) =>

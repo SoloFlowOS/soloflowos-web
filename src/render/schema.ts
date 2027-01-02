@@ -1,5 +1,6 @@
 import type { SiteContent } from '../content/types'
-import { ORIGIN, PUREPIXEL_URLS, DOCSANITIZE_URLS, CONTACT_EMAIL } from '../site.config'
+import { ORIGIN, products, CONTACT_EMAIL } from '../site.config'
+const appId = (url: string) => new URL('/#app', url).href
 const common = [
   {
     '@type': 'Organization',
@@ -7,6 +8,7 @@ const common = [
     name: 'SoloFlowOS',
     url: 'https://soloflowos.com/',
     sameAs: ['https://github.com/SoloFlowOS'],
+    '@reverse': { publisher: products.map(({ urls }) => ({ '@id': appId(urls.en) })) },
     logo: {
       '@type': 'ImageObject',
       '@id': 'https://soloflowos.com/#logo',
@@ -30,7 +32,9 @@ const common = [
       'AI image metadata sanitization',
       'Content provenance and C2PA metadata',
       'Invisible watermark analysis',
-      'Automation guardrails and audit logging',
+      'Document metadata sanitization',
+      'PDF redaction',
+      'Reversible masking of personal data and API keys',
     ],
     email: CONTACT_EMAIL,
     contactPoint: {
@@ -66,35 +70,24 @@ export function schema(c: SiteContent, privacy: boolean) {
     isPartOf: { '@id': ORIGIN + '/#website' },
   }
   if (privacy) return { '@context': 'https://schema.org', '@graph': [{ ...page, publisher: organization }] }
-  const app = {
-    '@type': ['WebApplication', 'SoftwareSourceCode'],
-    codeRepository: 'https://github.com/SoloFlowOS/purepixel-web',
-    '@id': PUREPIXEL_URLS.zh + '#app',
-    name: 'PurePixel by SoloFlowOS',
-    alternateName: c.locale === 'zh' ? ['PurePixel', 'PurePixel 纯像素净化'] : 'PurePixel',
-    url: PUREPIXEL_URLS[c.locale],
-    sameAs: PUREPIXEL_URLS[c.locale === 'zh' ? 'en' : 'zh'],
-    ...c.tools.flagship.app,
-    applicationCategory: 'MultimediaApplication',
-    operatingSystem: 'Any (modern web browser)',
-    browserRequirements: 'Requires JavaScript, Web Workers and Canvas',
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    publisher: organization,
-    inLanguage: ['en', 'zh-CN'],
-  }
-  const documents = {
-    '@type': ['WebApplication', 'SoftwareSourceCode'],
-    '@id': DOCSANITIZE_URLS.en + '#app',
-    name: 'DocSanitize by SoloFlowOS',
-    codeRepository: 'https://github.com/SoloFlowOS/docsanitize-web',
-    url: DOCSANITIZE_URLS[c.locale],
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Any (modern web browser)',
-    isAccessibleForFree: true,
-    publisher: organization,
-    inLanguage: ['en', 'zh-CN'],
-  }
+  const apps = products.map(({ name, urls, repository, languages }) => {
+    const card = c.tools.cards[name]
+    return {
+      '@type': ['WebApplication', 'SoftwareApplication', 'SoftwareSourceCode'],
+      '@id': appId(urls.en),
+      name: name + ' by SoloFlowOS',
+      alternateName: name,
+      url: urls[c.locale],
+      sameAs: urls[c.locale === 'zh' ? 'en' : 'zh'],
+      codeRepository: repository,
+      description: card.body,
+      featureList: [card.title, card.proof, ...card.badges],
+      applicationCategory: name === 'PurePixel' ? 'MultimediaApplication' : 'BusinessApplication',
+      operatingSystem: 'Any (modern web browser)',
+      publisher: organization,
+      inLanguage: languages,
+    }
+  })
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -116,8 +109,8 @@ export function schema(c: SiteContent, privacy: boolean) {
         ...ref('tools'),
         name: 'SoloFlowOS ' + c.tools.eyebrow.toLowerCase(),
         itemListOrder: 'https://schema.org/ItemListUnordered',
-        numberOfItems: 2,
-        itemListElement: [{ '@type': 'ListItem', position: 1, item: app }, { '@type': 'ListItem', position: 2, item: documents }],
+        numberOfItems: apps.length,
+        itemListElement: apps.map((item, i) => ({ '@type': 'ListItem', position: i + 1, item })),
       },
       {
         '@type': 'FAQPage',

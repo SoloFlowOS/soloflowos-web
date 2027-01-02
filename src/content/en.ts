@@ -1,5 +1,5 @@
 import type { SiteContent } from './types'
-import { CONTACT_EMAIL, PUREPIXEL_URLS, DOCSANITIZE_URLS, BUILD_DATE } from '../site.config'
+import { CONTACT_EMAIL, BUILD_DATE } from '../site.config'
 export const en: SiteContent = {
   locale: 'en',
   htmlLang: 'en',
@@ -7,17 +7,13 @@ export const en: SiteContent = {
   meta: {
     title: 'SoloFlowOS — Productized FDE AI Toolkit for SMEs',
     description:
-      'SoloFlowOS builds ready-to-run AI tools for small and mid-sized teams: local-first processing, guardrails you can verify, and limits stated plainly. First tool: PurePixel.',
+      'Clean images and documents, redact PDFs or mask sensitive data before using AI. Four SoloFlowOS tools run in your browser and verify the output locally.',
     ogTitle: 'SoloFlowOS — Forward-deployed AI engineering, productized for SMEs',
     ogImage: '/og-en.png',
     ogImageAlt:
       'SoloFlowOS — Productized FDE AI Toolkit for SMEs. PurePixel: processed on-device, PNG allow-list IHDR/IDAT/IEND, PSNR ≥ 42.5 dB.',
   },
-  statusLabel: {
-    live: 'Live',
-    dev: 'In development',
-    soon: 'Coming soon',
-  },
+  live: 'Live',
   nav: {
     skip: 'Skip to content',
     brandSub: 'FDE AI Toolkit',
@@ -31,16 +27,13 @@ export const en: SiteContent = {
     pill: 'Productized FDE · Local-first · Verifiable',
     h1: 'Forward-deployed AI engineering, productized for SMEs.',
     h1Dim: "Runs on your device. Reports what it checked. States what it can't do.",
-    lead: 'SoloFlowOS turns the recurring work of a forward-deployed engineer — pre-delivery data cleanup, output checks, automation guardrails — into tools a small team can run today. Files are processed where they already are, and every result comes with a measurable pass or fail.',
-    primary: {
-      label: 'Try PurePixel free',
-      href: PUREPIXEL_URLS.en,
-    },
+    lead: 'Prepare files for a client or data for an AI assistant. Pick a tool to strip hidden details, permanently redact a PDF or temporarily mask sensitive text. Each tool checks the result in your browser.',
+    primary: { label: 'Explore all four tools', href: '#tools' },
     secondary: {
       label: 'Book an FDE consultation',
       href: '#contact',
     },
-    note: 'No account needed. Images never leave your browser.',
+    note: 'No account needed. Your files stay in your browser.',
     receipt: {
       title: 'Delivery check',
       file: 'hero-banner_final.png',
@@ -88,94 +81,67 @@ export const en: SiteContent = {
     },
     beacons: [
       {
-        source: 'PurePixel · Live',
-        value: '0 bytes',
-        label: 'of image data uploaded',
-        note: 'Decoding, checks and re-encoding run in a browser Web Worker.',
+        source: 'DocSanitize · Live',
+        value: '4 formats',
+        label: 'DOCX · PDF · XLSX · PPTX',
+        note: 'Reopens the exported file and checks what changed before enabling download.',
       },
       {
-        source: 'PurePixel · Live',
-        value: '≥ 42.5 dB',
-        label: 'PSNR guardrail · SSIM ≥ 0.995',
-        note: 'Checked on every Universal-mode output. Below threshold, strength steps down or the original pixels are kept.',
+        source: 'TrueRedact · Live',
+        value: '7 checks',
+        label: 'PDF redaction verified on export',
+        note: 'Checks the pixels in marked areas and the text layer on redacted pages.',
       },
       {
-        source: 'PurePixel · Live',
-        value: '3 chunks',
-        label: 'PNG allow-list: IHDR · IDAT · IEND',
-        note: 'Verified with CRC32 and pixel read-back before download.',
+        source: 'MaskSheet · Live',
+        value: '6 checks',
+        label: 'Reversible text masking',
+        note: 'Restores the masked data locally and compares it with the original character by character.',
       },
     ],
   },
   tools: {
     eyebrow: 'Tools',
-    h2: 'Shipped tools publish their guardrails. Unshipped ones say so.',
-    lead: 'Each tool does one delivery job, runs where the data already is, and lists the checks it passes. Anything not yet released is labeled In development or Coming soon.',
-    flagship: {
-      title: 'Sanitize AI images before client delivery.',
-      body: 'Strips prompts, ComfyUI workflows, EXIF/GPS, XMP, ICC and C2PA data from PNG, JPEG and WebP files, rebuilds a clean PNG, and attempts to weaken classic invisible watermarks (LSB, DWT-DCT) within measured quality limits. Three modes: Universal, Pixel copy and RGB only.',
-      badges: ['Web Worker', 'IHDR/IDAT/IEND', 'PSNR ≥ 42.5 dB', 'SSIM ≥ 0.995', 'Δ ≤ 5/255'],
-      open: 'Open PurePixel',
-      limits: 'Read its limits',
-      panel: 'Published guardrails',
-      guards: [
-        ['Processing location', 'Browser Web Worker · 0 bytes uploaded'],
-        ['PNG output chunks', 'IHDR · IDAT · IEND only'],
-        ['Integrity check', 'CRC32 + pixel read-back'],
-        ['Quality gate (Universal)', 'PSNR ≥ 42.5 dB · SSIM ≥ 0.995'],
-        ['Free tier', '5 images per batch · local ZIP'],
-      ],
-      boundary:
-        'Not verified: Google SynthID (no detector integrated). Out of scope: visible logos and text.',
-      app: {
-        description:
-          'Sanitizes AI images before client delivery: strips prompts, ComfyUI workflows, EXIF/GPS, XMP, ICC and C2PA data, rebuilds a clean PNG, and attempts to weaken classic invisible watermarks within measured quality limits. Runs entirely in the browser.',
-        applicationSubCategory: 'Image metadata sanitization',
-        featureList: [
-          '100% in-browser processing in a Web Worker; images are never uploaded',
-          'PNG output restricted to the IHDR, IDAT and IEND chunks, verified with CRC32 and pixel read-back',
-          'Universal mode quality guardrail: RGB PSNR ≥ 42.5 dB, luminance SSIM ≥ 0.995, per-channel change ≤ 5/255',
-          'Universal, Pixel copy and RGB only modes',
-          'Free batches of up to five images with local ZIP export',
-        ],
+    h2: 'What are you about to share?',
+    lead: 'Choose a tool for your file or text. All four run in your browser and check the result before you share it.',
+    languages: 'languages',
+    cards: {
+      PurePixel: {
+        title: 'Remove hidden details from images',
+        body: 'Strip prompts, ComfyUI workflows, EXIF, GPS and C2PA data from PNG, JPEG or WebP images. A browser Web Worker rebuilds a PNG using only IHDR, IDAT and IEND chunks.',
+        proof: 'Universal mode checks PSNR ≥ 42.5 dB and SSIM ≥ 0.995. The read-only inspector shows metadata without changing the image.',
+        badges: ['PNG', 'JPEG', 'WebP'],
+        open: 'Open PurePixel',
+        inspect: 'Inspect an image',
+      },
+      DocSanitize: {
+        title: 'Clean documents before delivery',
+        body: 'Clear metadata and comments, accept supported tracked changes, and remove hidden sheets or speaker notes in standard mode. DocSanitize reopens the export to verify it.',
+        proof: 'Tests on 90 synthetic files included desktop Word, Excel, PowerPoint and libqpdf. Review visible content separately.',
+        badges: ['DOCX', 'PDF', 'XLSX', 'PPTX'],
+        open: 'Open DocSanitize',
+      },
+      TrueRedact: {
+        title: 'Permanently redact a PDF',
+        body: 'Mark sensitive areas to burn redactions into flattened page images. TrueRedact strips metadata and XMP, then rebuilds the PDF with a classic xref table and a single %%EOF.',
+        proof: 'Download requires seven read-back checks to pass. PyMuPDF, pdfplumber and pypdf recovered 0 characters from tested redacted pages.',
+        badges: ['PDF', 'Irreversible'],
+        open: 'Open TrueRedact',
+        inspect: 'Check for fake redactions',
+      },
+      MaskSheet: {
+        title: 'Mask sensitive data before using AI',
+        body: 'Replace personal data and cloud or AI API keys with consistent placeholders before pasting into ChatGPT or Claude. Restore the reply locally in one click, in the same tab.',
+        proof: 'Rules include Luhn, IBAN mod-97 and GB 11643-1999. All six read-back checks must pass. In JSON, only string values are scanned.',
+        badges: ['Text', 'CSV/TSV', 'JSON', 'Logs', '.env'],
+        open: 'Open MaskSheet',
       },
     },
-    cards: [
-      {
-        name: 'DocSanitize',
-        title: 'Clean documents before they leave the company.',
-        body: 'Clear document properties and PDF XMP. Accept edits and remove comments for delivery, or keep reviews with anonymized names.',
-        status: 'live',
-        sub: 'Downloads require a verified copy. Check visible content separately.',
-        list: ['DOCX + PDF', '0 bytes uploaded', 'Read-back verified'],
-        link: 'Open DocSanitize',
-        href: DOCSANITIZE_URLS.en,
-      },
-      {
-        name: 'FlowGuard',
-        title: 'Guardrails and audit logs for multi-agent automation.',
-        body: 'For small teams running AI agents and scripts against real customer data.',
-        status: 'dev',
-        sub: 'Planned scope',
-        list: [
-          'Policy checks before an agent sends, writes or calls an external API',
-          'An append-only log of every automated action',
-          'Deterministic replay of failed runs for review',
-        ],
-        link: 'Request early access',
-        topic: 'flowguard-early-access',
-      },
-      {
-        name: 'FDE Sprint',
-        title: 'A fixed-scope FDE engagement for one workflow.',
-        body: 'We map one delivery or automation workflow with your team, set up the relevant SoloFlowOS tools on your own machines, and hand over a written guardrail checklist you can keep running without us.',
-        status: 'soon',
-        sub: 'Fixed scope · Fixed price · Format and pricing to be announced',
-        list: [],
-        link: 'Register interest',
-        topic: 'fde-sprint',
-      },
-    ],
+    sprint: {
+      title: 'FDE Sprint · Custom integration',
+      body: 'Work with us to map one workflow, integrate the right tools on your devices and give your team a repeatable delivery checklist.',
+      link: 'Discuss an FDE Sprint',
+    },
   },
   principles: {
     eyebrow: 'FDE Principles',
@@ -220,7 +186,7 @@ export const en: SiteContent = {
   useCases: {
     eyebrow: 'Use Cases',
     h2: 'Where small teams carry enterprise-grade delivery risk.',
-    lead: 'Three workflows we built for first. Each names the tool that handles it today — or says that it is still in development.',
+    lead: 'Three examples of what to check before sharing material with a client, a partner or an AI assistant.',
     riskLabel: 'The risk',
     withLabel: 'With SoloFlowOS',
     items: [
@@ -229,40 +195,21 @@ export const en: SiteContent = {
         title: 'Client delivery without leaking your pipeline.',
         risk: 'AI-assisted assets carry prompts, ComfyUI graphs, model names and local file paths in their metadata. Handing the file to a client hands over your process.',
         with: 'Run deliverables through PurePixel before upload, and attach its chunk report to the handoff as proof of what was removed.',
-        tools: [
-          {
-            name: 'PurePixel',
-            status: 'live',
-          },
-        ],
+        tools: ['PurePixel'],
       },
       {
-        segment: 'E-commerce teams',
-        title: 'Product images that carry only pixels.',
-        risk: 'Studio shots and AI-edited product images can carry GPS coordinates, device serials and generator data straight into public listings.',
-        with: "Batch-sanitize listing images locally, then apply each marketplace's own AI-labeling rules. Sanitization cleans files; it does not replace disclosure.",
-        tools: [
-          {
-            name: 'PurePixel',
-            status: 'live',
-          },
-        ],
+        segment: 'Client services',
+        title: 'Prepare a report for an outside partner.',
+        risk: 'A slide deck may contain private speaker notes. A black rectangle on a PDF can leave the text underneath selectable.',
+        with: 'Use DocSanitize for the source documents. Mark sensitive passages in the final PDF with TrueRedact, then review every page.',
+        tools: ['DocSanitize', 'TrueRedact'],
       },
       {
-        segment: 'Operations & internal tools',
-        title: 'Automations with guardrails you can audit.',
-        risk: 'Small teams wire agents and scripts into email, spreadsheets and customer records, often with no record of what ran and no rule for when to stop.',
-        with: 'An FDE Sprint scopes one workflow and its stop rules first; FlowGuard will add pre-action policy checks and run logs once released.',
-        tools: [
-          {
-            name: 'FDE Sprint',
-            status: 'soon',
-          },
-          {
-            name: 'FlowGuard',
-            status: 'dev',
-          },
-        ],
+        segment: 'Support & engineering',
+        title: 'Ask an AI assistant about a log.',
+        risk: 'A single error report can include customer emails and API keys alongside the stack trace.',
+        with: 'Mask known patterns and add custom terms in MaskSheet. Review the text before pasting it, then bring the reply back to the same tab to restore values.',
+        tools: ['MaskSheet'],
       },
     ],
   },
@@ -276,7 +223,7 @@ export const en: SiteContent = {
       },
       {
         q: 'Do our files ever reach SoloFlowOS servers?',
-        a: 'Not for processing. PurePixel decodes, checks and re-encodes images entirely in a browser Web Worker, so image data is never uploaded, and it keeps working offline once loaded. The only data this website receives is what you type into the contact form.',
+        a: 'All four tools process files and text in your browser. You choose what to copy to another service. Keep sensitive content out of the inquiry form, which sends your message to SoloFlowOS.',
       },
       {
         q: 'How can we verify the output instead of trusting it?',
@@ -291,15 +238,15 @@ export const en: SiteContent = {
         a: "No. Sanitization is a privacy and delivery-hygiene step, not a compliance certification. You still need to follow each platform's and jurisdiction's AI-content disclosure rules, and you should only process images you have the rights to.",
       },
       {
-        q: 'Which tools can I use today?',
-        a: 'PurePixel and DocSanitize are live. Use PurePixel for images and DocSanitize to clean DOCX and PDF files locally and verify the output by read-back. FlowGuard and FDE Sprint have no public release date yet.',
+        q: 'Which tool should I use, and can I undo the changes?',
+        a: 'Use PurePixel for image metadata and DocSanitize for hidden document data. Keep your originals. TrueRedact permanently removes marked content from the exported PDF. Unmarked pages can retain text. Its read-only checker looks for fake redactions. MaskSheet uses reversible placeholders, so keep the tab open to restore an AI reply.',
       },
     ],
   },
   contact: {
     eyebrow: 'Contact',
     h2: 'Tell us about one workflow.',
-    lead: 'For FDE Sprint interest, PurePixel or DocSanitize for your team, or early access to FlowGuard. We reply by email — no newsletter, no sales sequence.',
+    lead: 'Ask about using any of the four tools with your team or integrating them through an FDE Sprint. Describe the workflow without including sensitive data.',
     next: 'What happens next',
     steps: [
       'We read your workflow description.',
@@ -319,10 +266,11 @@ export const en: SiteContent = {
     },
     select: 'Select…',
     topics: {
-      'fde-sprint': 'FDE Sprint',
+      'fde-sprint': 'FDE Sprint / Custom integration',
       'purepixel-teams': 'PurePixel for teams',
       'docsanitize-teams': 'DocSanitize for teams',
-      'flowguard-early-access': 'FlowGuard early access',
+      'trueredact-teams': 'TrueRedact for teams',
+      'masksheet-teams': 'MaskSheet for teams',
       other: 'Something else',
     },
     placeholder:
@@ -362,7 +310,7 @@ export const en: SiteContent = {
       ['How long we keep it', 'KV records expire automatically after 12 months. Email copies follow separate mailbox retention settings.'],
       [
         'How we use it',
-        'Only to reply to your inquiry and, if you asked for early access, to tell you when it opens. We do not sell or share it, and we do not add you to a newsletter.',
+        'Only to reply to your inquiry. We do not sell or share it, and we do not add you to a newsletter.',
       ],
       ['Cookies and analytics', 'We may use Cloudflare Web Analytics to measure traffic and page performance without cookies. We run no advertising scripts.'],
       [

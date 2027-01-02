@@ -1,5 +1,5 @@
 import type { SiteContent } from '../content/types'
-import { COPYRIGHT, ORIGIN } from '../site.config'
+import { COPYRIGHT, ORIGIN, products } from '../site.config'
 import { alternates } from '../seo/sitemap'
 import { schema } from './schema'
 import { escapeAttr as attr, escapeHtml as e, jsonLd } from './escape'
@@ -77,16 +77,9 @@ ${metadata(c, page)}
 <main id="main">${body}</main>
 <footer class="site-foot"><div class="shell">
 <div class="foot-grid"><div>${brand}${f.lines.map((line) => `<p>${e(line)}</p>`).join('')}</div>
-<div><h2 class="eyebrow">${n.tools}</h2><a href="${c.hero.primary.href}" rel="noopener">PurePixel by SoloFlowOS ${icon('external', 12)}</a>
-${c.tools.cards
-  .map((card) => {
-    const label = card.name + ' — ' + c.statusLabel[card.status]
-    if (card.href) return `<a href="${card.href}" rel="noopener">${card.name} by SoloFlowOS ${icon('external', 12)}</a>`
-    return card.topic === 'fde-sprint'
-      ? `<a href="${path}#contact" data-topic="fde-sprint">${label}</a>`
-      : `<span>${label}</span>`
-  })
-  .join('')}</div>
+<div><h2 class="eyebrow">${n.tools}</h2>
+${products.map(({ name, urls }) => `<a href="${urls[c.locale]}" rel="noopener">${name} by SoloFlowOS ${icon('external', 12)}</a>`).join('')}
+<a href="${path}#contact" data-topic="fde-sprint">${e(c.tools.sprint.title)}</a></div>
 <div><h2 class="eyebrow">${f.company}</h2><a href="${path}#principles">${n.principles}</a><a href="${path}#use-cases">${n.useCases}</a><a href="${path}#contact">${n.contact}</a><a href="${c.path}privacy/">${c.privacy.h1}</a><a href="https://github.com/SoloFlowOS" rel="noopener noreferrer">GitHub</a></div>
 <div><h2 class="eyebrow">${f.machines}</h2>${['llms.txt', 'llms-full.txt', 'sitemap.xml'].map((file) => `<a href="/${file}">${file}</a>`).join('')}</div></div>
 <div class="foot-end"><span>${COPYRIGHT}</span>${languages}</div></div></footer>

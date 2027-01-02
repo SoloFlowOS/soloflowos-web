@@ -3,9 +3,11 @@ const topics = [
   'fde-sprint',
   'purepixel-teams',
   'docsanitize-teams',
-  'flowguard-early-access',
+  'trueredact-teams',
+  'masksheet-teams',
   'other',
-]
+] as const
+export type Topic = (typeof topics)[number]
 const controls = /[\u0000-\u001f\u007f]/
 const emailPattern = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/
 
@@ -24,7 +26,7 @@ export function validate(input: Record<string, unknown>) {
   if (email.length > 254 || controls.test(email) || !emailPattern.test(email)) fields.push('email')
   if (!optional('company') || company.length > 120 || controls.test(company)) fields.push('company')
   if (!optional('teamSize') || (teamSize && !sizes.includes(teamSize))) fields.push('teamSize')
-  if (!topics.includes(topic)) fields.push('topic')
+  if (!topics.some((key) => key === topic)) fields.push('topic')
   if (
     !optional('message') ||
     message.length > 2000 ||

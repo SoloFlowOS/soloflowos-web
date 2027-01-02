@@ -1,5 +1,6 @@
 import type { SiteContent } from '../content/types'
-import { ORIGIN } from '../site.config'
+import { en } from '../content/en'
+import { ORIGIN, products } from '../site.config'
 export const llms = `# SoloFlowOS
 
 > SoloFlowOS is a productized FDE (forward-deployed engineering) AI toolkit for small and mid-sized businesses. Its tools run on the user's own device, publish deterministic and verifiable guardrails, and document their limits. 中文：SoloFlowOS 是面向中小企业的产品化 FDE（现场落地工程）AI 工具包：数据在本机处理，结果附带可复核的工程护栏，能力边界如实公开。
@@ -15,28 +16,29 @@ export const llms = `# SoloFlowOS
 
 - [SoloFlowOS on GitHub](https://github.com/SoloFlowOS)
 - [SoloFlowOS website](https://github.com/SoloFlowOS/soloflowos-web)
-- [PurePixel](https://github.com/SoloFlowOS/purepixel-web)
-
-- [DocSanitize](https://github.com/SoloFlowOS/docsanitize-web)
+${products.map(({ name, repository }) => `- [${name}](${repository})`).join('\n')}
 
 ## Live tools
 
-- [PurePixel by SoloFlowOS](https://purepixel.soloflowos.com/en/) ([中文](https://purepixel.soloflowos.com/)): Sanitizes AI images before commercial delivery. Strips prompts, ComfyUI workflows, EXIF/GPS, XMP, ICC and C2PA data, rebuilds a clean PNG and attempts to weaken classic invisible watermarks (LSB, DWT-DCT). Runs 100% in a browser Web Worker; images are never uploaded. Product guide: https://purepixel.soloflowos.com/llms.txt
+${products
+  .map(({ name, urls, languages, inspector }) => {
+    const card = en.tools.cards[name]
+    const check = inspector
+      ? ` [${card.inspect}](${urls.en + inspector}) ([中文](${urls.zh + inspector}))`
+      : ''
+    return `- [${name} by SoloFlowOS](${urls.en}) ([中文](${urls.zh})) · ${languages.length} languages · ${card.badges.join(', ')}. ${card.body} ${card.proof}${check}`
+  })
+  .join('\n\n')}
 
-- [DocSanitize by SoloFlowOS](https://docsanitize.soloflowos.com/) ([中文](https://docsanitize.soloflowos.com/zh/)): DOCX + PDF · 0 bytes uploaded · Read-back verified. Clear document properties, XMP and comments or keep reviews with anonymized names. Visible content is not redacted. [Guide](https://docsanitize.soloflowos.com/llms.txt)
+## Processing limits
 
-## Verifiable facts about PurePixel
+- PurePixel checks PNG integrity with CRC32 and pixel read-back. It does not remove visible logos or text. SynthID removal is unverified.
+- DocSanitize cleans hidden document data. Use TrueRedact for visible PDF content and review unmarked pages for retained text.
+- MaskSheet checks enabled patterns. Add custom terms for names and review the masked text before sharing. Keep the tab open to restore replies.
 
-- PNG output allows only the IHDR, IDAT and IEND chunks, verified with CRC32 and pixel read-back.
-- Universal mode quality guardrail: RGB PSNR ≥ 42.5 dB, luminance SSIM ≥ 0.995, per-channel change ≤ 5/255. Below threshold it reduces strength or keeps the original pixels.
-- Google SynthID removal is unverified: no detector is integrated. PurePixel does not claim to remove SynthID.
-- It does not remove visible logos or text.
-- Free tier: up to 5 images per batch with local ZIP export.
+## Custom integration
 
-## In development (not released, no release date)
-
-- FlowGuard: guardrails and audit logs for multi-agent and automation workflows in SMEs.
-- FDE Sprint: fixed-scope FDE engagement for one workflow; collecting interest via the contact form.
+- [FDE Sprint](https://soloflowos.com/#contact) · ${en.tools.sprint.body}
 
 ## Principles
 
@@ -47,7 +49,7 @@ export const llms = `# SoloFlowOS
 
 ## Naming
 
-- The brand is always written as one word with the OS suffix: SoloFlowOS. The first product is named "PurePixel by SoloFlowOS".
+- The brand is always written as one word with the OS suffix: SoloFlowOS.
 
 ## Contact
 
@@ -55,8 +57,7 @@ export const llms = `# SoloFlowOS
 `
 function copy(c: SiteContent) {
   const { hero: h, tools: t, principles: p, useCases: u, contact: k } = c,
-    r = h.receipt,
-    f = t.flagship
+    r = h.receipt
   const link = (label: string, path: string) => `[${label}](${new URL(path, ORIGIN + c.path)})`
   const contact = (label: string) => link(label, '#contact')
   return [
@@ -76,23 +77,22 @@ function copy(c: SiteContent) {
     ...h.beacons.map((b) => [b.source, b.value, b.label, b.note].join(' · ')),
     '## ' + t.h2,
     t.lead,
-    '### PurePixel by SoloFlowOS — ' + c.statusLabel.live,
-    f.title,
-    f.body,
-    f.badges.join(' · '),
-    link(f.open, h.primary.href),
-    link(f.limits, h.primary.href + '#limits'),
-    f.panel,
-    ...f.guards.map((pair) => '- ' + pair.join(' · ')),
-    f.boundary,
-    ...t.cards.flatMap((x) => [
-      '### ' + x.name + ' — ' + c.statusLabel[x.status],
-      x.title,
-      x.body,
-      x.sub,
-      ...x.list.map((s) => '- ' + s),
-      x.href ? link(x.link, x.href) : contact(x.link),
-    ]),
+    ...products.flatMap(({ name, urls, languages, inspector, repository }) => {
+      const card = t.cards[name]
+      return [
+        '### ' + name + ' by SoloFlowOS — ' + c.live,
+        card.title,
+        card.body,
+        card.badges.join(' · ') + ' · ' + languages.length + ' ' + t.languages,
+        card.proof,
+        link(card.open, urls[c.locale]),
+        ...(inspector && card.inspect ? [link(card.inspect, urls[c.locale] + inspector)] : []),
+        link('GitHub', repository),
+      ]
+    }),
+    '### ' + t.sprint.title,
+    t.sprint.body,
+    contact(t.sprint.link),
     '## ' + p.h2,
     p.lead,
     ...p.items.flatMap((x) => ['### ' + x.no + ' ' + x.title, x.name, x.claim, x.body, x.proof]),
@@ -105,7 +105,7 @@ function copy(c: SiteContent) {
       x.risk,
       u.withLabel,
       x.with,
-      ...x.tools.map((tool) => tool.name + ' — ' + c.statusLabel[tool.status]),
+      ...x.tools.map((tool) => tool + ' — ' + c.live),
     ]),
     '## ' + c.faq.h2,
     link(c.faq.eyebrow, '#faq'),

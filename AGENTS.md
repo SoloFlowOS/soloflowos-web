@@ -7,4 +7,4 @@
 - 构建期 TypeScript 预渲染，Worker 负责规范路径、缓存、安全头、健康检查与咨询。保留 HSTS 仅当前域。敏感表单内容不得写日志，KV 保留 365 天，写入失败必须返回 503。
 - npm ci 安装，复制 .dev.vars.example 为 .dev.vars 后 npm run dev 本机调试。npm run og 用本机 Chrome 和微软雅黑生成品牌资产，可用 CHROME_PATH 指定 Chromium。提交 public 下生成的图标与分享图。
 - npm run check 顺序执行 typecheck、build、test。修改绑定后运行 npx wrangler types --include-runtime false --strict-vars false。验证只使用本地 KV 或测试替身。
-- 等待 AutoWorker Dashboard 迁移到 app.soloflowos.com 以及明确的发布指令。当前不允许部署、修改 DNS 或推送。
+- 已上线生产域：`https://soloflowos.com/`（母站）、`https://purepixel.soloflowos.com/`、`https://docsanitize.soloflowos.com/`；AutoWorker 后台已解耦至 `https://app.soloflowos.com/`（`noindex`）。官方公开技术发布渠道：`https://github.com/SoloFlowOS`、`https://dev.to/soloflowos`、`https://soloflowos.hashnode.dev`、`https://alternativeto.net/user/soloflowos/`（严禁在公开仓库写入个人邮箱、本机路径或账号凭证）。未经明确授权不得部署、修改 DNS 或推送。

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { parseHTML } from 'linkedom'
-import { ORIGIN } from '../src/site.config'
+import { ORIGIN, products } from '../src/site.config'
 import { alternates } from '../src/seo/sitemap'
 
 const blocked =
@@ -63,8 +63,12 @@ export function verify() {
           assert.equal(el.getAttribute('rel'), 'noopener noreferrer')
           continue
         }
-        if (u.href === (zh ? 'https://docsanitize.soloflowos.com/zh/' : 'https://docsanitize.soloflowos.com/')) continue
-        assert.match(u.href, /^https:\/\/purepixel\.soloflowos\.com\/(en\/)?(#limits)?$/)
+        const allowed = products.some(({ urls, inspector }) => {
+          const url = urls[zh ? 'zh' : 'en']
+          return u.href === url || (inspector && u.href === url + inspector)
+        })
+        assert(allowed, u.href)
+        assert.equal(el.getAttribute('rel'), 'noopener')
       } else {
         assert(routes.has(u.pathname) || files.includes(u.pathname.slice(1)), href)
         if (u.hash)
@@ -91,6 +95,19 @@ export function verify() {
     const graph = JSON.parse(ld[0].textContent!)['@graph']
     assert.equal(graph.length, privacy ? 1 : 5)
     if (!privacy) {
+      const list = graph.find((n: { '@type': string }) => n['@type'] === 'ItemList')
+      assert.equal(list.numberOfItems, 4)
+      assert.equal(list.itemListElement.length, 4)
+      assert.equal(all('#tools .tool-card .status.live').length, 4)
+      products.forEach(({ urls, repository }, i) => {
+        const url = urls[zh ? 'zh' : 'en']
+        const { item } = list.itemListElement[i]
+        assert.equal(item.url, url)
+        assert.equal(item.codeRepository, repository)
+        assert.equal(item['@id'], new URL('/#app', url).href)
+        assert.equal(all(`#tools .tool-card a[href="${url}"]`).length, 1)
+        assert.equal(all(`footer a[href="${url}"]`).length, 1)
+      })
       const faq = graph.find((n: { '@type': string }) => n['@type'] === 'FAQPage')
       const entries = all('.faq-item')
       assert.equal(faq.mainEntity.length, 6)

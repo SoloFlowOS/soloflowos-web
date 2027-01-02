@@ -1,5 +1,5 @@
 import type { SiteContent } from './types'
-import { CONTACT_EMAIL, PUREPIXEL_URLS, DOCSANITIZE_URLS, BUILD_DATE } from '../site.config'
+import { CONTACT_EMAIL, BUILD_DATE } from '../site.config'
 export const zh: SiteContent = {
   locale: 'zh',
   htmlLang: 'zh-CN',
@@ -7,17 +7,13 @@ export const zh: SiteContent = {
   meta: {
     title: 'SoloFlowOS — 面向中小企业的产品化 FDE AI 工具包',
     description:
-      'SoloFlowOS 把现场落地工程（FDE）做成中小企业开箱即用的 AI 工具：数据在本机处理，结果附带可核验的工程护栏，能力边界如实写明。首个上线产品：PurePixel。',
+      'SoloFlowOS 为中小团队提供四款浏览器本机工具，支持图片与文档清理、PDF 永久遮盖，以及使用 AI 前的敏感信息可逆脱敏，输出均可核验。',
     ogTitle: 'SoloFlowOS — 把现场落地工程做成开箱即用的 AI 工具',
     ogImage: '/og-zh.png',
     ogImageAlt:
       'SoloFlowOS — 面向中小企业的产品化 FDE AI 工具包。PurePixel：本机处理，PNG 白名单 IHDR/IDAT/IEND，PSNR ≥ 42.5 dB。',
   },
-  statusLabel: {
-    live: '已上线',
-    dev: '研发中',
-    soon: '即将推出',
-  },
+  live: '已上线',
   nav: {
     skip: '跳到正文',
     brandSub: 'FDE AI 工具包',
@@ -31,16 +27,13 @@ export const zh: SiteContent = {
     pill: '产品化 FDE · 本机优先 · 结果可核验',
     h1: '把现场落地工程，做成中小企业开箱即用的 AI 工具。',
     h1Dim: '数据留在本机，结果逐项可核验，做不到的直接写明。',
-    lead: 'SoloFlowOS 把 FDE（Forward Deployed Engineering，现场落地工程）里反复出现的工作——交付前的数据脱敏、输出质量核验、自动化流程护栏——沉淀为小团队今天就能运行的工具。文件在它原本所在的设备上处理，每一项结果都附带可量化的通过 / 未通过判定。',
-    primary: {
-      label: '免费试用 PurePixel',
-      href: PUREPIXEL_URLS.zh,
-    },
+    lead: '给客户发文件前，先清理隐藏信息，或永久遮盖 PDF 中的敏感内容。向 AI 提问前，可以先替换敏感数据，收到回复后再还原。四款工具都在浏览器本机处理并核验结果。',
+    primary: { label: '查看四款工具', href: '#tools' },
     secondary: {
       label: '预约 FDE 咨询',
       href: '#contact',
     },
-    note: '无需注册账号，图片不会离开你的浏览器。',
+    note: '无需注册，文件留在你的浏览器中。',
     receipt: {
       title: '交付核验',
       file: 'hero-banner_final.png',
@@ -88,93 +81,67 @@ export const zh: SiteContent = {
     },
     beacons: [
       {
-        source: 'PurePixel · 已上线',
-        value: '0 字节',
-        label: '图片数据上传量',
-        note: '解码、核验与重编码全部在浏览器 Web Worker 内完成。',
+        source: 'DocSanitize · 已上线',
+        value: '4 种格式',
+        label: 'DOCX · PDF · XLSX · PPTX',
+        note: '重新打开导出的文件，核验清理结果后才提供下载。',
       },
       {
-        source: 'PurePixel · 已上线',
-        value: '≥ 42.5 dB',
-        label: 'PSNR 画质护栏 · SSIM ≥ 0.995',
-        note: '通用净化的每次输出都会核验；不达标即自动降低强度或保留原像素。',
+        source: 'TrueRedact · 已上线',
+        value: '7 项核验',
+        label: 'PDF 永久遮盖',
+        note: '核验选区内的像素和已遮盖页面的文本层。',
       },
       {
-        source: 'PurePixel · 已上线',
-        value: '3 类块',
-        label: 'PNG 白名单：IHDR · IDAT · IEND',
-        note: '下载前执行 CRC32 与逐像素回读校验。',
+        source: 'MaskSheet · 已上线',
+        value: '6 项核验',
+        label: '文本可逆脱敏',
+        note: '在本机还原脱敏结果，与原文逐字符比对。',
       },
     ],
   },
   tools: {
     eyebrow: '工具',
-    h2: '已上线的工具公开护栏指标，未上线的如实标注。',
-    lead: '每个工具只解决一项交付任务，在数据所在的设备上运行，并列出自己通过的每一项核验。尚未发布的产品一律标注为「研发中」或「即将推出」。',
-    flagship: {
-      title: 'AI 图片交付前的合规脱敏。',
-      body: '清除 PNG / JPEG / WebP 中的提示词、ComfyUI 工作流、EXIF / GPS、XMP、ICC 与 C2PA 数据，重建纯净 PNG，并在可量化的画质护栏内尝试减弱 LSB、DWT-DCT 等经典隐形水印。提供通用净化、纯像素复制、仅复制 RGB 三种模式。',
-      badges: ['Web Worker', 'IHDR/IDAT/IEND', 'PSNR ≥ 42.5 dB', 'SSIM ≥ 0.995', 'Δ ≤ 5/255'],
-      open: '打开 PurePixel',
-      limits: '查看能力边界',
-      panel: '公开的工程护栏',
-      guards: [
-        ['处理位置', '浏览器 Web Worker · 0 字节上传'],
-        ['PNG 输出块', '仅 IHDR · IDAT · IEND'],
-        ['完整性校验', 'CRC32 + 逐像素回读'],
-        ['画质门槛（通用净化）', 'PSNR ≥ 42.5 dB · SSIM ≥ 0.995'],
-        ['免费版', '单批 5 张 · 本机 ZIP 打包'],
-      ],
-      boundary: '未验证：Google SynthID（尚未接入检测器）。不在范围内：画面上的可见 Logo 与文字。',
-      app: {
-        description:
-          'AI 图片交付前的合规脱敏工具：清除提示词、ComfyUI 工作流、EXIF / GPS、XMP、ICC 与 C2PA 数据，重建纯净 PNG，并在可量化的画质护栏内尝试减弱经典隐形水印。全程在浏览器本机处理。',
-        applicationSubCategory: '图片元数据脱敏',
-        featureList: [
-          '100% 浏览器 Web Worker 本机处理，图片永不上传',
-          'PNG 输出仅允许 IHDR、IDAT、IEND 块，执行 CRC32 与逐像素回读校验',
-          '通用净化画质护栏：RGB PSNR ≥ 42.5 dB、亮度 SSIM ≥ 0.995、单通道变化 ≤ 5/255',
-          '通用净化、纯像素复制、仅复制 RGB 三种模式',
-          '免费单批最多 5 张，支持本机 ZIP 打包',
-        ],
+    h2: '你准备分享什么？',
+    lead: '四款工具都在浏览器本机处理数据，分享前可核验输出结果。',
+    languages: '种语言',
+    cards: {
+      PurePixel: {
+        title: '清理图片里的隐藏信息',
+        body: '移除 PNG、JPEG、WebP 中的提示词、ComfyUI 工作流、EXIF、GPS 和 C2PA 数据。浏览器 Web Worker 重建 PNG，仅保留 IHDR、IDAT、IEND 三类块。',
+        proof: '通用净化模式核验 PSNR ≥ 42.5 dB、SSIM ≥ 0.995。也可用只读检查器查看元数据，原图保持不变。',
+        badges: ['PNG', 'JPEG', 'WebP'],
+        open: '打开 PurePixel',
+        inspect: '只读检查图片',
+      },
+      DocSanitize: {
+        title: '清理外发文档中的内部信息',
+        body: '标准模式清除元数据与批注，接受支持的修订，并按格式移除隐藏工作表或演讲者备注。导出后重新打开副本，回读核验。',
+        proof: '90 份合成样本的测试覆盖桌面版 Word、Excel、PowerPoint 和 libqpdf。可见内容仍需另行检查。',
+        badges: ['DOCX', 'PDF', 'XLSX', 'PPTX'],
+        open: '打开 DocSanitize',
+      },
+      TrueRedact: {
+        title: '永久遮盖 PDF 中的敏感内容',
+        body: '框选敏感区域，将遮盖直接写入栅格化的页面图像。清除元数据与 XMP，使用传统 xref 表重建 PDF，仅保留一个 %%EOF。',
+        proof: '通过 7 项回读核验才可下载。在受测的遮盖页上，PyMuPDF、pdfplumber 与 pypdf 均提取到 0 个字符。',
+        badges: ['PDF', '不可逆'],
+        open: '打开 TrueRedact',
+        inspect: '检测虚假遮盖',
+      },
+      MaskSheet: {
+        title: '向 AI 提问前，先替换敏感值',
+        body: '把个人信息、云服务和 AI API 密钥替换成占位符，相同值沿用同一占位符。将脱敏文本粘贴到 ChatGPT 或 Claude，再回到原标签页一键还原回复。',
+        proof: '支持 Luhn、IBAN mod-97 和 GB 11643-1999 校验。6 项回读核验全部通过才输出，JSON 模式仅扫描字符串值。',
+        badges: ['纯文本', 'CSV/TSV', 'JSON', '日志', '.env'],
+        open: '打开 MaskSheet',
       },
     },
-    cards: [
-      {
-        name: 'DocSanitize',
-        title: '文档外发前，先清理干净。',
-        body: '清除文档属性与 PDF XMP。终稿接受修订并删除批注，审阅稿可保留修订和批注并匿名化审阅人。',
-        status: 'live',
-        sub: '回读未通过的文件不提供下载。可见内容需要另行检查。',
-        list: ['DOCX + PDF', '0 字节上传', '回读核验'],
-        link: '打开 DocSanitize',
-        href: DOCSANITIZE_URLS.zh,
-      },
-      {
-        name: 'FlowGuard',
-        title: '多 Agent 自动化的护栏与审计。',
-        body: '面向在真实客户数据上运行 AI Agent 与脚本的小团队。',
-        status: 'dev',
-        sub: '规划范围',
-        list: [
-          'Agent 发送、写入或调用外部 API 前执行策略检查',
-          '每一次自动化操作写入只追加的运行日志',
-          '失败的运行可确定性重放，便于复盘',
-        ],
-        link: '申请抢先体验',
-        topic: 'flowguard-early-access',
-      },
-      {
-        name: 'FDE Sprint',
-        title: '针对一条工作流的固定范围 FDE 接入。',
-        body: '与你的团队一起梳理一条交付或自动化工作流，在你自己的设备上部署对应的 SoloFlowOS 工具，并交付一份书面护栏清单——之后不依赖我们也能持续运行。',
-        status: 'soon',
-        sub: '固定范围 · 固定报价 · 形式与价格待公布',
-        list: [],
-        link: '登记意向',
-        topic: 'fde-sprint',
-      },
-    ],
+    sprint: {
+      title: 'FDE Sprint · 定制接入',
+      body: '一起梳理一条工作流，在团队设备上接入合适的工具，并交付一份可重复使用的核验清单。',
+      link: '咨询 FDE Sprint',
+    },
   },
   principles: {
     eyebrow: 'FDE 原则',
@@ -218,7 +185,7 @@ export const zh: SiteContent = {
   useCases: {
     eyebrow: '应用场景',
     h2: '小团队，同样承担企业级的交付风险。',
-    lead: '我们优先覆盖的三类工作流。每一类都写明今天由哪个工具承担——或如实说明仍在研发中。',
+    lead: '给客户交付、向合作伙伴发报告、找 AI 排查问题时，分别要检查哪些内容？',
     riskLabel: '风险',
     withLabel: '用 SoloFlowOS',
     items: [
@@ -227,40 +194,21 @@ export const zh: SiteContent = {
         title: '交付给客户，但不交出你的生产流程。',
         risk: 'AI 辅助产出的素材会在元数据里携带提示词、ComfyUI 节点图、模型名与本地文件路径。文件交给客户，等于把流程也一并交了出去。',
         with: '上传交付前先经过 PurePixel，并把块清单体检单附在交付说明里，作为已移除内容的凭证。',
-        tools: [
-          {
-            name: 'PurePixel',
-            status: 'live',
-          },
-        ],
+        tools: ['PurePixel'],
       },
       {
-        segment: '电商视觉团队',
-        title: '商品图里，只留下像素。',
-        risk: '棚拍图与 AI 修图后的商品图，可能把 GPS 坐标、设备序列号与生成器信息直接带进公开商品页。',
-        with: '在本机批量净化上架图片，再按各平台自己的 AI 内容标注规则执行标注。脱敏只负责清理文件，不能替代如实标注。',
-        tools: [
-          {
-            name: 'PurePixel',
-            status: 'live',
-          },
-        ],
+        segment: '客户服务团队',
+        title: '向外部合作伙伴发送报告。',
+        risk: '演示文稿里可能留有内部备注。PDF 上的黑框也可能只盖住了画面，下面的文字仍能选中并复制。',
+        with: '用 DocSanitize 清理源文档，再用 TrueRedact 遮盖最终 PDF 中的敏感段落，逐页复查。',
+        tools: ['DocSanitize', 'TrueRedact'],
       },
       {
-        segment: '运营与内部工具',
-        title: '可审计的自动化护栏。',
-        risk: '小团队把 Agent 和脚本接进邮箱、表格与客户档案，却常常既没有运行记录，也没有何时该停下的规则。',
-        with: '先用 FDE Sprint 梳理一条工作流及其停止规则；FlowGuard 发布后将补上操作前策略检查与运行日志。',
-        tools: [
-          {
-            name: 'FDE Sprint',
-            status: 'soon',
-          },
-          {
-            name: 'FlowGuard',
-            status: 'dev',
-          },
-        ],
+        segment: '技术支持与研发',
+        title: '请 AI 帮忙排查日志。',
+        risk: '一段错误日志里，除了调用栈还可能夹带客户邮箱和 API 密钥。',
+        with: '用 MaskSheet 识别已知格式，补充自定义词条。检查脱敏结果后再粘贴给 AI，把回复带回同一标签页即可还原。',
+        tools: ['MaskSheet'],
       },
     ],
   },
@@ -274,7 +222,7 @@ export const zh: SiteContent = {
       },
       {
         q: '我们的文件会传到 SoloFlowOS 的服务器吗？',
-        a: '处理过程不会。PurePixel 的图片解码、核验与重编码全部在浏览器 Web Worker 中完成，图片数据从不上传，页面加载后断网也能继续使用。本网站唯一会收到的数据，是你在联系表单里主动填写的内容。',
+        a: '四款工具都在浏览器本机处理文件和文本。是否把结果复制到其他服务由你决定。咨询表单会将留言发送给 SoloFlowOS，请勿填写敏感信息。',
       },
       {
         q: '如何自行核验输出，而不是只能相信工具？',
@@ -289,15 +237,15 @@ export const zh: SiteContent = {
         a: '不等于。脱敏是隐私保护与交付规范化的一步，不是合规认证。你仍需遵守各平台和所在地区关于 AI 生成内容的标注规则，并且只处理你拥有权利的图片。',
       },
       {
-        q: '哪些工具现在可以使用？',
-        a: 'PurePixel 和 DocSanitize 已上线。前者用于图片交付，后者在本机清理 DOCX 与 PDF，并回读核验输出。FlowGuard 和 FDE Sprint 暂无公开发布日期。',
+        q: '该选哪款工具？处理后还能还原吗？',
+        a: 'PurePixel 清理图片元数据，DocSanitize 清理文档中的隐藏信息，请保留原件。TrueRedact 会永久移除导出 PDF 中选定的内容，未标记的页面可能保留文本，也可用只读检测器检查虚假遮盖。MaskSheet 使用可逆占位符，请保持原标签页打开，以便还原 AI 回复。',
       },
     ],
   },
   contact: {
     eyebrow: '企业咨询',
     h2: '和我们聊聊一条具体的工作流。',
-    lead: '无论是登记 FDE Sprint 意向、团队使用 PurePixel 或 DocSanitize，还是申请 FlowGuard 抢先体验，都可以在这里留言。我们通过邮件回复，不发营销订阅，也不做销售轰炸。',
+    lead: '可以咨询四款工具的团队使用方式，或通过 FDE Sprint 定制接入。请描述工作流程，避免填写敏感数据。',
     next: '接下来会发生什么',
     steps: [
       '我们阅读你描述的工作流。',
@@ -317,10 +265,11 @@ export const zh: SiteContent = {
     },
     select: '请选择',
     topics: {
-      'fde-sprint': 'FDE Sprint 接入',
+      'fde-sprint': 'FDE Sprint 定制接入',
       'purepixel-teams': '团队使用 PurePixel',
       'docsanitize-teams': '团队使用 DocSanitize',
-      'flowguard-early-access': 'FlowGuard 抢先体验',
+      'trueredact-teams': '团队使用 TrueRedact',
+      'masksheet-teams': '团队使用 MaskSheet',
       other: '其他',
     },
     placeholder: '例如：我们每月向零售客户交付约 200 张 AI 辅助图片，需要一套可重复执行的交付前检查。',
@@ -358,7 +307,7 @@ export const zh: SiteContent = {
       ['保留多久', 'KV 记录最长保留 12 个月，到期自动删除。邮件副本按邮箱的保留设置处理。'],
       [
         '如何使用',
-        '仅用于回复你的咨询；若你申请了抢先体验，会在开放时通知你。我们不出售、不共享，也不会把你加入营销订阅。',
+        '仅用于回复你的咨询。我们不出售、不共享，也不会把你加入营销订阅。',
       ],
       ['Cookie 与统计', '我们可能使用 Cloudflare Web Analytics 统计访问量和页面性能，无需 Cookie。本站不运行广告脚本。'],
       ['删除请求', `用提交时的邮箱发信至 ${CONTACT_EMAIL}，我们会删除你的咨询记录。`],
